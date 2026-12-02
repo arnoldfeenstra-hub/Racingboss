@@ -854,6 +854,32 @@ Dan lag het aan *Extern*. Blijft de boiler op 55–58 °C staan, dan zit het pro
 dus niet bijspringen. Waarschijnlijk telt de LG het **element in de boiler** (*Gebruik de tankverwarmer* staat aan).
 Zie §1b, 20 tot en met 23 november.
 
+### Dag met extreem hoge prijzen (donderdag 3 december)
+
+Marktprijs incl. btw (EnergyZero); daar komt per kWh nog de energiebelasting bij, elk uur even veel:
+
+| Uren | Prijs incl. btw |
+|---|---|
+| 00–06 | **€ 0,26–0,29** (goedkoop) |
+| 07–10 | € 0,68–0,91 |
+| 10–14 | € 0,70–0,80 |
+| 14–20 | **€ 0,92–1,09** (duurst, 18:00 € 1,09) |
+| 20–21 | € 0,93 / € 0,69 |
+| 22–24 | € 0,35–0,40 |
+
+Weer: 's nachts ≈ 8 °C, overdag 6,5–7,8 °C, 's avonds 3–5 °C, RV 90–99 %, bewolkt.
+
+Model (vaste watertemperatuur, alleen de warmtepomp, marktprijs incl. btw):
+
+| Schema | Stroom | Waarvan 07–21 | Kosten | Woonkamer (model) |
+|---|---|---|---|---|
+| Normaal: water 23, DT4 21,5 | 12,9 kWh | 8,5 kWh | € 8,89 | 20,8–21,1 °C |
+| **H:** vanavond–14:30 water 25 / DT4 22; 14:30–21 water 21 / DT4 20,5 / boiler 40; daarna normaal | 14,0 kWh | 5,0 kWh | **€ 7,04** (−€ 1,85) | **20,9–22,2 °C** |
+| **I:** 21–07 water 25 / DT4 22; 07–14:30 normaal; 14:30–21 pauze als H | 13,5 kWh | 3,9 kWh | **€ 6,33** (−€ 2,56) | 20,3–21,6 °C ('s avonds ≈ 0,6 °C koeler) |
+| Hele dag pauze 07–21 | 12,9 kWh | 3,3 kWh | € 6,15 | zakt tot 19,7 °C: te koud |
+
+De auto levert veel meer op: 20 kWh 's nachts laden kost ≈ € 5,50, tussen 17 en 20 uur ≈ € 21,50.
+
 ---
 
 ## 8. Verwachte effecten (indicatief)
