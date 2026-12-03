@@ -880,6 +880,53 @@ Model (vaste watertemperatuur, alleen de warmtepomp, marktprijs incl. btw):
 
 De auto levert veel meer op: 20 kWh 's nachts laden kost ≈ € 5,50, tussen 17 en 20 uur ≈ € 21,50.
 
+### Nacht 3 → 4 december en vrijdag 4 december
+
+**Element:** de testontsmetting van 27-11 (16:00, energiebewaking op LG 3Ø, 3 kW) kwam ook niet boven 58 °C.
+Het element werkt dus niet, ook niet met de goede instelling. Er komt een installateur (zie de controlepunten in §1b
+en §13).
+
+Marktprijs incl. btw (EnergyZero), daar komt per kWh nog de energiebelasting bij:
+
+| Uren | Prijs incl. btw |
+|---|---|
+| do 19 / 20 / 21 / 22 / 23 uur | € 0,93 / 0,69 / 0,50 / 0,40 / 0,35 |
+| vr 00–06 | **€ 0,31–0,36** (goedkoop) |
+| vr 07–19 | € 0,66–0,86 (08–09 € 0,81; 16:00 € 0,86) |
+| vr 20 / 21 / 22 / 23 uur | € 0,52 / 0,41 / 0,37 / 0,33 |
+
+Weer (met.no, Eelde): vannacht van 4,5 naar 2,8 °C; vrijdag 2,7–3,5 °C (gemiddeld ≈ 3,1), RV 94–99 %, bewolkt;
+nacht naar zaterdag ≈ 2,2 °C. Normaal hoort daar water 24 °C bij.
+
+Model vrijdag (vaste watertemperatuur, alleen de warmtepomp, marktprijs incl. btw):
+
+| Schema | Stroom | Waarvan 07–21 | Kosten | Woonkamer (model) |
+|---|---|---|---|---|
+| Normaal: water 24, DT4 21,5 | 19,3 kWh | 11,6 kWh | € 11,26 | 21,4–21,6 °C |
+| 22–07 water 25 / DT4 22, overdag normaal | 19,6 kWh | 10,6 kWh | € 10,88 | 21,3–21,8 °C |
+| **N:** 22–07 water 26 / DT4 22, overdag normaal | 20,0 kWh | 10,1 kWh | **€ 10,80** (−€ 0,46) | **21,1–22,0 °C** |
+| L: 22–07 water 26 / DT4 22, overdag water 23 / DT4 21,5 | – | – | € 9,99 | 20,7–21,7 °C |
+| **P:** als L, en de boiler overdag (07–20) niet bijwarmen | 19,0 kWh | 8,7 kWh | **€ 9,84** (−€ 1,42) | 20,7–21,7 °C ('s middags en 's avonds ≈ 0,7 °C koeler) |
+| Pauze 13–20 | – | – | € 8,38 | zakt tot 19,7 °C: te koud |
+
+**Advies:**
+
+1. **Donderdagavond:** de pauze van vanmiddag (water 21, DT4 20,5, boiler 40) aanhouden tot **22:00**. Is de
+   woonkamer om 21:00 al onder 20,3 °C, dan om 21:00 terug.
+2. **22:00 tot vrijdag 07:00:** water **26 °C**, woonkamer-DT4 **22,0**, warm water terug naar **48 °C**. De auto
+   ook in deze uren laden (00–06 € 0,31–0,36).
+3. **Vrijdag 07:00:** water **23 °C**, DT4 **21,5** (schema P). Zakt de woonkamer onder 20,8 °C, zet het water dan
+   op 24. Wie 21 °C wil vasthouden, neemt schema N (water 24): ≈ € 1 duurder dan P, maar nog steeds goedkoper dan
+   normaal.
+4. **Vrijdag 20:00:** water terug naar 24 (en 48 °C warm water als dat overdag lager stond). De prijzen van zaterdag
+   komen vrijdag rond 13:00; is zaterdag ook duur, dan om 22:00 weer 26 / 22.
+5. **Ontsmetting vrijdag 12:00:** zonder element blijft de beurt op 55–58 °C hangen, midden in de dure uren en met
+   voorrang voor warm water (de vloer krijgt dan niets). Tot de installateur is geweest: *Tank ontsmetting 2* op
+   **55 °C** (tijd 30 min als het menu dat toelaat), zodat de warmtepomp de beurt zelf afmaakt, en *Tank
+   ontsmetting 1* naar **1 uur 's nachts** (vrijdag 01:00, € 0,32). Na de reparatie terug naar vrijdag 12:00 en
+   60 °C (§4.3). Lukt 55 °C niet in het menu, sla de ontsmetting deze week dan over (*Niet gebruiken*) en zet hem
+   na de reparatie weer aan.
+
 ---
 
 ## 8. Verwachte effecten (indicatief)
