@@ -25,7 +25,7 @@ roomsensor) stilgezet.
 | 5 | Legionella-ontsmetting | 67 °C, vrijdag 12:00 | **60 °C**, vrijdag 12:00, 10 min |
 | 6 | Stille modus | continu aan | **Alleen 's nachts** (schema) of uit |
 
-Interactieve simulator van deze installatie, geijkt op de meting: `docs/simulator.html`. Daarin zitten
+Interactieve simulator van deze installatie, geijkt op de meting: [simulator](simulator.html) (`docs/simulator.html`). Daarin zitten
 ook je zonnepanelen, het dynamische tarief en het warmwatergebruik van het gezin.
 
 Daarnaast: de **berging** (3 groepen, staat nu op 21 °C) en de **slaapkamergroepen** waterzijdig

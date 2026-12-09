@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Therma V optimalisatie</title>
+<meta name="description" content="Simulator en adviesdocument voor de LG Therma V HN0913T met vloerverwarming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #e9eeef; --panel: #f7f9f9; --ink: #15242b; --muted: #5a6a71; --line: #c6d0d3;
+  --copper: #b05f2c; --copper-soft: #f3e3d7; --cold: #2c71b0;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1a1f; --panel: #16242b; --ink: #e3eaec; --muted: #93a4ab; --line: #2b3d45;
+    --copper: #e08a52; --copper-soft: #3a2619; --cold: #6aa6dd; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1a1f; --panel: #16242b; --ink: #e3eaec; --muted: #93a4ab; --line: #2b3d45;
+  --copper: #e08a52; --copper-soft: #3a2619; --cold: #6aa6dd; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 16px 56px; }
+.tag { font-family: var(--font-data); font-size: 0.74rem; letter-spacing: 0.08em; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1.05; margin: 8px 0 12px; }
+.lead { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.card { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none; transition: border-color 0.15s; }
+a.card:hover, a.card:focus-visible { border-color: var(--copper); outline: none; }
+.card h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.1; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.card .go { margin-top: auto; padding-top: 8px; font-weight: 600; color: var(--copper); }
+.facts { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 20px; font-size: 0.9rem; }
+.facts li { border-top: 1px solid var(--line); padding-top: 8px; }
+.facts b { display: block; font-family: var(--font-data); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+footer { margin-top: 36px; font-size: 0.82rem; color: var(--muted); }
+footer a { color: var(--cold); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="tag">LG THERMA V · HN0913T · 9 KW · VLOERVERWARMING</span>
+  <h1>Warmtepomp optimaliseren</h1>
+  <p class="lead">Een simulator die is afgestemd op de metingen van deze installatie, en het adviesdocument met alle
+    metingen, instellingen en dagplannen.</p>
+
+  <div class="cards">
+    <a class="card" href="simulator.html">
+      <h2>Simulator</h2>
+      <p>Vergelijk de oude, huidige en aanbevolen instellingen. Met de weersverwachting voor de komende dagen en een
+        tabel per buitentemperatuur.</p>
+      <span class="go">Open de simulator →</span>
+    </a>
+    <a class="card" href="warmtepomp-optimalisatie.html">
+      <h2>Adviesdocument</h2>
+      <p>Metingen per dag, de instellingen van de LG en de DT4-thermostaten, dure en goedkope uren, en de
+        punten voor de installateur.</p>
+      <span class="go">Lees het advies →</span>
+    </a>
+  </div>
+
+  <ul class="facts">
+    <li><b>Regeling</b>Vaste watertemperatuur, 23–26 °C</li>
+    <li><b>Doel</b>21 °C in de woonkamer</li>
+    <li><b>Warm water</b>180 L, 48 °C</li>
+    <li><b>Stroom</b>Dynamisch tarief, 18 zonnepanelen</li>
+  </ul>
+
+  <footer>
+    Het model is indicatief. De weersverwachting in de simulator komt live van
+    <a href="https://open-meteo.com/">Open-Meteo</a>.
+  </footer>
+</main>
+</body>
+</html>
