@@ -5,6 +5,33 @@ vloerverwarmings-/ventilatietekening. Buitentemperatuur tijdens de metingen: 3 �
 
 ---
 
+## Huidige stand (bijgewerkt 22-12-2026)
+
+Dit document is ook een logboek: de secties hieronder beschrijven de situatie op de datum die erbij staat.
+Wat nu geldt:
+
+| Onderdeel | Stand nu | Toelichting |
+|---|---|---|
+| Regeling | Vaste watertemperatuur op het hoofdscherm, volgens de tabel in §1b | Voor 21 °C in de woonkamer, op het gemiddelde van vandaag en morgen: boven 3 °C → **23**; 0–3 → **24**; −3–0 → **25**; −6–−3 → **26**; kouder → **27** |
+| Thermostaten (DT4) | woonkamer **21,5 °C**, slaapkamer **18,5 °C** | De woonkamer-DT4 is een bovengrens; het water doet het werk |
+| Stille modus | uit | |
+| Warm water | **48 °C**, hysterese 3, in de winter geen rooster | |
+| Elektrisch element | **werkt niet** (vastgesteld 27-11); de installateur komt | De ontsmetting blijft op 55–58 °C steken; de LG-teller telt soms 3 kW die er niet is |
+| *Gebruik de tankverwarmer* | advies **Niet gebruiken** | Nog niet bevestigd dat dit zo staat |
+| *Verwarmer aan-temperatuur* | −3 °C; advies **−10 °C** | |
+| Energiebewaking | **LG 3Ø, 3 kW** (sinds 27-11) | De installateur bevestigt het vermogen van het element |
+| Legionella-ontsmetting | tot de reparatie: **55 °C, 30–60 min, vrijdag 01:00** | Na de reparatie: **60 °C, 10 min, vrijdag 12:00** (§4.3) |
+| Dure dagen (dynamisch tarief) | 's nachts voorladen (water +2 °C, DT4 22), overdag water 23 °C en de boiler niet bijwarmen | Uitgewerkt voor 3 en 4 december (§7b) |
+
+Gemeten COP met deze stand (november): ≈ 2,8–3,0 bij 0–3 °C en ≈ 3,5–4 bij 5–8 °C. De simulator (stand 22-12,
+21 °C in de woonkamer) rekent ≈ 3.040 kWh per jaar op de LG-teller, tegen ≈ 3.360 kWh met de oude instellingen
+en ≈ 2.950 kWh met de installateur.
+
+**Voor de installateur:** element en thermische beveiliging, vermogen voor de energiebewaking, *Gebruik de
+tankverwarmer*, *Verwarmer aan-temperatuur*, en de ontsmetting terug naar 60 °C.
+
+---
+
 ## 1. In het kort
 
 De warmtepomp **pendelt**: vanavond ruim **2 starts per uur** (≈ 50 per etmaal bij 3 °C), met
@@ -16,13 +43,13 @@ roomsensor) stilgezet.
 
 **Top-6 aanpassingen (in volgorde van effect):**
 
-| # | Wat | Nu | Advies |
+| # | Wat | Op 11-11 | Advies |
 |---|-----|----|--------|
 | 1 | Stooklijn (Seizoensgeb. auto temp, op *Invoer*) | −10 °C → 45 °C / +20 °C → ≈19 °C | **−10 °C → 27 °C / +10 °C → 22 °C** (voor 21 °C; voor 20 °C: 26 / 21) |
 | 2 | Hysterese verwarmingswater | Aan −2,0 / Uit +2,0 | **Aan −2,0 (laten) / Uit +3,0** |
 | 3 | Temperatuursensor selecteren | (niet gefotografeerd) | **Water** (de bediening hangt in de berging) |
 | 4 | Honeywell DT4 woonkamer | 20 °C, fabrieksinstellingen (Cr 6, Ot 1 min) | **0,5 °C boven de gewenste kamertemperatuur** (begrenzer); parameters Cr/Ot op fabriekswaarde laten |
-| 5 | Legionella-ontsmetting | 67 °C, vrijdag 12:00 | **60 °C**, vrijdag 12:00, 10 min |
+| 5 | Legionella-ontsmetting | 67 °C, vrijdag 12:00 | **60 °C**, vrijdag 12:00, 10 min, zodra het element werkt (tot dan: 55 °C, 30–60 min, vrijdag 01:00) |
 | 6 | Stille modus | continu aan | **Alleen 's nachts** (schema) of uit |
 
 Interactieve simulator van deze installatie, geijkt op de meting: [simulator](simulator.html) (`docs/simulator.html`). Daarin zitten
@@ -33,8 +60,8 @@ terugregelen in plaats van via de thermostaat, en de **twee groepspompen** zo la
 
 **Gemeten COP (Samenvatting Energie ÷ Warmteafgifte):** dit jaar **2,2**, november **3,1**,
 vandaag **2,7**. Voor deze unit bij vloerverwarming met ≈ 25 °C aanvoer is **4–4,5 of hoger**
-haalbaar. Er valt dus veel te winnen. Bij een jaar-COP van 3,5–4 had dezelfde warmte (5.382 kWh)
-dit jaar ≈ **850–1.050 kWh minder stroom** gekost (zie §3.3 en §8).
+haalbaar *(bijgesteld na de metingen: ≈ 2,8–3,0 bij 0–3 °C en ≈ 3,5–4 bij 5–8 °C, zie Huidige stand)*. Er valt dus veel te winnen. Bij een jaar-COP van 3,5–4 had dezelfde warmte (5.382 kWh)
+dit jaar ≈ **860–1.060 kWh minder stroom** gekost (zie §3.3 en §8).
 
 > **Let op garantie:** LG schrijft voor dat installateursinstellingen door een erkende installateur
 > worden gewijzigd. Bespreek de wijzigingen in het installateursmenu met je installateur of laat
@@ -85,7 +112,7 @@ komende 24 uur, niet de temperatuur op dat moment: de vloer reageert pas na uren
 25 °C haalt de warmtepomp zijn doel nooit en blijft de DT4 hem uitzetten: volgens de simulator nog
 steeds ≈ 60 starts per dag. Bij 22 °C draait hij vrijwel continu.
 
-| Simulator (bijgewerkt 14-11: model afgestemd op 11–14 nov) | Stroom LG per jaar | COP over het jaar | Starts per jaar |
+| Simulator (bijgewerkt 14-11; stand 22-12 zie Huidige stand) | Stroom LG per jaar | COP over het jaar | Starts per jaar |
 |---|---|---|---|
 | Oud (AI, stooklijn 45/19), woonkamer 21 °C | ≈ 3.410 kWh | 2,6 | ≈ 9.500 |
 | **Zelf: vast volgens de tabel, 21 °C** | **≈ 3.040 kWh (−370)** | **2,9** | **≈ 1.250** |
@@ -173,7 +200,7 @@ Vast 23 °C, DT4 21,5 °C (kamer 20,5 °C, DT4 vraagt continu), pompen draaien. 
 
 Elke start gebeurt bij *In* 21 °C (= 23 − 2) en elke stop rond *In* 24–25 °C (= 23 + 2): de LG schakelt op
 zijn **eigen waterhysterese** (−2 / +2), niet op de DT4. Tijdens een run is het verschil Uit − In ≈ 4–5 K
-bij 28,9 L/min, dus ≈ **8 kW**: de LG regelt hard op en staat daarna ≈ 100 minuten stil. Dat zijn ≈ 11
+bij 28,9 L/min, dus ≈ **8–10 kW**: de LG regelt hard op en staat daarna ≈ 100 minuten stil. Dat zijn ≈ 11
 starts per etmaal (oude instellingen: ≈ 50). COP 00:00–10:42: 17,3 / 5,8 kWh = **2,98** bij ≈ 3,5 °C en
 RV ≈ 90 %. De uit-marge groter maken (−2 / +3, §4.1) geeft langere, minder vaak voorkomende runs, maar
 kan alleen via het installateursmenu. Het model modelleert de LG zachter (lager vermogen, minder starts),
@@ -192,7 +219,7 @@ Weer: ≈ 4 °C gemiddeld (1,4 – 7,2 °C), RV ≈ 92 %, middag zonnig. Tellers
 De beste COP tot nu toe. Twee dingen spelen mee:
 
 1. **Het huis warmt op.** Het huis verliest bij ≈ 4,4 °C buiten en 21 °C binnen ongeveer 2,4 kW. De
-   warmtepomp leverde 3,9 kW: het verschil (≈ 15 kWh) is in de vloeren en de muren gaan zitten, omdat
+   warmtepomp leverde 3,9 kW: het verschil (≈ 18 kWh) is in de vloeren en de muren gaan zitten, omdat
    de woonkamer van 20,5 naar 21 °C gaat (de LG-sensor in de berging liep op van 19,5 naar 21,0 °C).
    Zodra het huis op temperatuur is, daalt de warmtevraag weer naar ≈ 50–55 kWh per dag bij 3–4 °C.
 2. **Lang doordraaien op een redelijk vermogen is gunstig.** Bij 1,6 kW gemiddeld (veel stilstand) was de
@@ -359,7 +386,7 @@ was dat € 0,36. In deze koude, windstille dagen is stroom dus duurder dan de �
 **21-11: de teller telt 3 kW die er niet is.**
 * Om 20:25 gaf de LG 25,5 kWh voor die dag. Het hele huis gebruikte tot dan 13,8 kWh: 8,41 van het net, plus 13,5
   zonnestroom, min 8,10 teruggeleverd. De warmtepomp kan niet meer gebruiken dan het hele huis. Met 4–6 kWh voor
-  de rest van het huis gebruikte de warmtepomp echt **≈ 8–10 kWh**. Bij 36,5 kWh warmte is dat een COP van ≈ 3,7–4,7.
+  de rest van het huis gebruikte de warmtepomp echt **≈ 8–10 kWh**. Bij 36,5 kWh warmte is dat een COP van ≈ 3,7–4,6.
 * Tussen 20:25 en 24:00 telde de LG nog 9,1 kWh stroom bij, terwijl er maar 0,1 kWh warmte bij kwam. Dat is precies
   **3,0 uur × 3 kW**: de instelling *Energiebewaking → Extern, 3 kW*. De LG telt dan 3 kW zolang hij de uitgang van het
   elektrische element aanzet, zonder te meten. Op 16-11 gebeurde hetzelfde.
@@ -395,7 +422,7 @@ was dat € 0,36. In deze koude, windstille dagen is stroom dus duurder dan de �
 | Buitentemperatuur op het LG-scherm | 3 °C, terwijl het buiten ≈ 2 °C was. De buitenvoeler klopt. |
 | Bad op 21-11 | Ja, het bad is gebruikt. |
 | Pulse 21-11 per uur | 00–15 uur: 0,5–1,5 kWh per uur, de warmtepomp draait. **15–23 uur: maar 0,15–0,4 kWh per uur voor het hele huis**: geen warmtepomp en geen element. 23–24 uur: ≈ 5,6 kWh (waarschijnlijk de auto; navragen). Dagtotaal 20,4 kWh (14,96 net + 5,40 zon). |
-| Boiler | Die zit in de LG-toren; het grijze vat ernaast is het buffervat van 50 L. Naast de toren hangt een **ABB-werkschakelaar (BW425TPSN, 25 A, 4-polig)** met een kabel naar de toren. Dat is vrijwel zeker de aparte voeding van het elektrische element. Stand: nog na te kijken. |
+| Boiler | Die zit in de LG-toren; het grijze vat ernaast is het buffervat van 50 L. Naast de toren hangt een **ABB-werkschakelaar (BW425TPSN, 25 A, 4-polig)** met een kabel naar de toren. Dat is vrijwel zeker de aparte voeding van het elektrische element. Stand: **aan** (bevestigd 24-11). |
 
 **Conclusie 21-11:**
 * Het hele huis gebruikte die dag 20,4 kWh. De LG zegt dat de warmtepomp alleen al 34,6 kWh gebruikte. Dat kan niet.
@@ -436,7 +463,7 @@ kan de warmtepomp urenlang stilstaan. Bij het bad (wekelijks) gebeurt dat zeker.
 mist het huis dan ≈ 2 kW warmte per uur.
 
 **Advies:**
-1. **De werkschakelaar niet zelf aanzetten.** Als het element dan echt werkt, wordt het spookverbruik echt verbruik:
+1. **Niets aan de werkschakelaar veranderen** (hij staat aan, 24-11). Als het element na de reparatie echt werkt, wordt het spookverbruik echt verbruik:
    ≈ 25 kWh op zo'n dag (≈ € 10), tegen ≈ 3 kWh als de warmtepomp het doet.
 2. **Zelf (installateursmenu):** *Gebruik de tankverwarmer* → **Niet gebruiken**. Noteer eerst de oude stand
    (*Gebruik, Cyclus, 60 min*). Het element werkt nu toch niet, dus je mist er niets aan. De warmtepomp warmt de
@@ -595,8 +622,8 @@ omvang is daarmee niet te verklaren. De waarschijnlijke oorzaken, in volgorde:
 4. **Mogelijk inzet van het elektrisch element** (verwarming of ontsmetting op 67 °C). Controleer de
    *Verwarmer aan-temperatuur* (§4.2).
 
-Richtwaarden na optimalisatie bij 0–5 °C buiten: verwarming **≥ 4–4,5**, warm water **2,5–3**,
-jaargemiddelde **≥ 3,5**.
+Richtwaarden na optimalisatie (bijgesteld op de metingen van november): dag-COP **≈ 2,8–3,0** bij 0–3 °C en
+**≈ 3,5–4** bij 5–8 °C, warm water **2,5–3**, jaargemiddelde **≈ 3**.
 
 ---
 
@@ -610,14 +637,14 @@ Bereiken komen uit de LG-installatiehandleiding van de HN0913T.
 |---|---|---|---|
 | Configuratie → **Temperatuursensor selecteren** | ? | **Water** | De bediening (en dus de "kamer"-sensor) hangt in de berging. Kamertemperatuur regel je met stooklijn + DT4, niet met deze sensor. |
 | Kamerverwarming → **Verwarming temp. instelling** | Invoer | **Invoer laten** | Retourregeling past goed bij een parallel buffer: de retour verandert langzaam, wat helpt tegen pendelen. De stooklijnwaarden hieronder zijn daarom **retourtemperaturen**. |
-| Seizoensgeb. auto temp → **Buitentemp.** | −10 / 20 | **−10 / 10** | Boven 10 °C blijft het doel 21 °C; meer is niet nodig. |
+| Seizoensgeb. auto temp → **Buitentemp.** | −10 / 20 | **−10 / 10** | Boven 10 °C blijft het water op 22 °C (21 °C bij 20 °C in de woonkamer); meer is niet nodig. |
 | Seizoensgeb. auto temp → **Target temp.** | 45 / ≈19 | **27 / 22** (21 °C) of **26 / 21** (20 °C) | Afgeleid van de metingen van 11–14 november en de simulator (bijgewerkt 14-11); daarna fijnregelen (§9). |
 | Hysteresis Verwarmingswater | Aan −2,0 / Uit +2,0 | **Aan −2,0 / Uit +3,0** | Bereik: Aan 0…−9, Uit 0…+4. Een grotere bovenmarge geeft langere runs en de vloer buffert de warmte. *Correctie 14-11:* eerder adviseerde ik Aan −1; de jaarberekening laat zien dat hij dan bij zacht weer juist vaker start (≈ 8.700 tegen ≈ 500 starts per jaar). Aan −2 laten staan. |
 | Waterverwarming temp. inst. (bereik) | 15 / 45 | **15 / 35** | Veiligheidsplafond voor vloerverwarming; voorkomt dat een AI-correctie of fout de aanvoer onnodig hoog maakt. |
 | AI-correctie (±, op het AI-icoon) | ? | **0** | Na het invoeren van de nieuwe lijn op 0 zetten. Fijnregelen in stappen van ±1 (bereik op de LG: −5 tot +5). Hoofdscherm daarna terug op **AI**, als je tijdelijk de vaste watertemperatuur (§1b) gebruikte. |
 | Hysteresis Kamerlucht (verwarming) | −0,5 / +1,5 | laten | Niet meer in gebruik bij sensor = Water. |
 | Pompinstelling in verwarming | Tijdsinstelling 1 / 10 | **laten** | De groepspompen houden de vloer in beweging; de LG-pomp hoeft tijdens thermo-uit niet continu door het buffervat te draaien. |
-| Stille modus | continu | **schema: alleen 's nachts**, of uit | Beperkt compressor en ventilator; bij vorst kan het element dan bijspringen. |
+| Stille modus | continu (13-11 zelf uitgezet) | **schema: alleen 's nachts**, of uit | Beperkt compressor en ventilator; bij vorst kan het element dan bijspringen. |
 | Waterdebiet controle | Optimale debiet (28,9 L/min) | **laten** | Pas aanpassen na het inregelen van de secundaire kant (§6). |
 | Voorrangsregeling 20 / 10 | Gebruik | **laten** | Is LG's "Forced operation": de pomp draait 10 min na 20 uur stilstand (anti-vastlopen). |
 | Pompvoorloop/-overloop | 1 / 1 | laten | |
@@ -641,18 +668,18 @@ Bereiken komen uit de LG-installatiehandleiding van de HN0913T.
 | Menu | Nu | Advies |
 |---|---|---|
 | Verwarmer aan-temperatuur (*Heater On Temperature*) | −3 °C (foto 24-11) | **Zo laag mogelijk (bijv. −10 °C of lager).** De 9 kW-unit dekt deze woning ruim; het element hoeft voor verwarming eigenlijk nooit. |
-| Energiebewaking → Instelling elektrische verwarming | Extern, 3 kW | **Laten controleren:** de HN0913T heeft een intern 3 kW-element. Klopt deze instelling niet, dan kloppen de energiecijfers (en je COP-berekening) ook niet. |
+| Energiebewaking → Instelling elektrische verwarming | Extern, 3 kW; 27-11 zelf naar **LG 3Ø, 3 kW** | **LG 3Ø laten staan; vermogen laten bevestigen:** de HN0913T heeft een intern 3 kW-element. Klopt deze instelling niet, dan kloppen de energiecijfers (en je COP-berekening) ook niet. |
 
 ### 4.3 Warm water (180 L)
 
 | Menu | Nu | Advies | Waarom |
 |---|---|---|---|
-| DHW-temperatuur (gebruiker) | 48 °C | **48 °C laten** | Met een regendouche (≈ 10–12 L/min) en twee volwassenen is 180 L op 46 °C krap bij twee douchebeurten achter elkaar. De winst haal je met het tijdvenster hieronder. |
+| DHW-temperatuur (gebruiker) | 48 °C | **48 °C laten** | Met een regendouche (≈ 10–12 L/min) en twee volwassenen is 180 L op 46 °C krap bij twee douchebeurten achter elkaar. In de winter geen rooster (zie DHW-schema hieronder). |
 | Tank instelling 2 → Hysterese | 3 | **4** (maximum) | Minder korte naverwarmingsbeurten. "Verwarming voorrang" staat bij IWT altijd op DHW. |
 | Tank instelling 1 | Min 5 / Comp.limiet 58 | laten | De warmtepomp mag de boiler tot 58 °C verwarmen. **58 °C is het maximum** (bereik 40–58 °C, fabriek 55 °C). Hoger kan alleen met het element. |
 | DHW tijdsinstelling | 45 / 30 | laten | |
 | Gebruik de tankverwarmer | Gebruik, Cyclus, 60 min | **Niet gebruiken** (bijgesteld 24-11) | Het element trekt geen stroom (Pulse 21-11; ontsmetting 27-11 strandt op 55–58 °C). De LG wacht dan uren op het element, met de warmtepomp stil. Ook met een werkend element is naverwarmen met de warmtepomp ≈ 3× zuiniger. |
-| Tank ontsmetting 1 | Gebruik, vrijdag, 12 uur | **laten** | Midden op de dag = warmste buitenlucht (en eventueel zonnestroom). |
+| Tank ontsmetting 1 | Gebruik, vrijdag, 12 uur | **Tot de reparatie: vrijdag 1 uur**; daarna weer 12 uur | Zonder element blijft de beurt op 55–58 °C hangen, met voorrang voor warm water. 's Nachts is de stroom goedkoop. Met een werkend element is 12:00 beter: warmste buitenlucht (en eventueel zonnestroom). |
 | Tank ontsmetting 2 | 67 °C / 10 min / eind 1 | **60 °C / 10 min / 1**, maar alleen met een werkend element. Zonder element haalt de boiler 55–58 °C (27-11): tussenoplossing ontsmetting op **55 °C** en de tijd langer (30–60 min, als het menu dat toestaat), zodat de warmtepomp de beurt zelf kan afmaken. De installateur beslist | De warmtepomp doet tot 58 °C; alleen 58 → 60 °C gaat elektrisch in plaats van 58 → 67 °C. Bespaart ≈ 60–90 kWh/jaar. 60 °C blijft de gangbare desinfectietemperatuur; niet uitzetten. |
 | DHW-schema | – | **In de winter geen rooster** (bijgesteld 18-11, zie §1b). In het voorjaar eventueel **11:00 → 48 °C** met een avonddoel van **minstens 45 °C** | Opwarmen naar 48 °C gebeurt dan in de middag: eigen zonnestroom (18 panelen), de warmste buitenlucht en meestal de goedkope middaguren van je dynamische tarief. Na het einde van salderen (1-1-2027) scheelt dat direct geld. Buiten het venster staat het doel op 40 °C (de laagste waarde), zodat hij alleen bijwarmt als de boiler echt leeg raakt (onder ≈ 36 °C). Zet het schema 's avonds niet op "uit": dan warmt hij helemaal niet meer bij. |
 | Hercirculatietijd | Niet gebruiken | laten | |
@@ -714,7 +741,7 @@ willen voorkomen. Een nachtverlaging levert bij vloerverwarming in een A++-wonin
 
 > **Bevestigd op 12-11:** beide DT4's schakelen hun groepspomp (woonkamer → pomp beneden, slaapkamer →
 > pomp boven). Het logboek ("Oper. Off" als de DT4 uitschakelt) laat zien dat ze via het relais ook de
-> warmtepomp aan- en uitzetten. Zet de woonkamer-DT4 daarom als bovengrens (20,5–21 °C) en laat de
+> warmtepomp aan- en uitzetten. Zet de woonkamer-DT4 daarom als bovengrens (21,5 °C bij 21 °C in de woonkamer) en laat de
 > watertemperatuur het werk doen; elke keer dat de DT4 uitschakelt, stopt ook de vloer beneden.
 
 * **Parallel op de warmtepomp** (beide thermostaten kunnen de LG aanzetten): laat hem op 18,5 °C of zet
@@ -783,9 +810,9 @@ onnodig veel ventileert en dat de bypass in de winter dicht blijft.
 
 ## 7b. Zonnepanelen (18) en dynamisch tarief
 
-* **Warm water in de middag.** Laat de boiler alleen tussen 11:00 en 16:00 opwarmen (§4.3). Dan draait
+* **Warm water in de middag (voorjaar en zomer; in de winter geen rooster).** Laat de boiler alleen tussen 11:00 en 16:00 opwarmen (§4.3). Dan draait
   het zwaarste deel van de dag (≈ 1–1,5 kWh stroom) op eigen zonnestroom of goedkope middaguren, bij de
-  warmste buitenlucht. De ontsmetting op vrijdag 12:00 valt daar al in.
+  warmste buitenlucht. De ontsmetting op vrijdag 12:00 valt daar al in (tot de reparatie van het element: vrijdag 01:00).
 * **Salderen stopt op 1 januari 2027.** Daarna levert elke kWh eigen zonnestroom die je zelf gebruikt
   het verschil op tussen de inkoopprijs en de terugleververgoeding. Het tijdvenster wordt dan meer waard.
 * **Verwarming verschuiven heeft weinig zin.** Met de lage stooklijn draait de compressor bijna continu
@@ -837,7 +864,7 @@ de handleiding zijn de keuzes LG 1Ø / LG 3Ø / EXTERNAL (fabriek: LG 1Ø, 3 kW)
 met het ingevulde vermogen zodra hij het element aanstuurt, zonder te meten. Op 16-11 telde hij zo ≈ 11–14 kWh
 die de Pulse niet zag: het element werd aangestuurd maar trok (vrijwel) geen stroom. Voor de installateur:
 (1) is het interne element van 3 kW aangesloten en werkt het (handleiding p. 181: thermische beveiliging
-resetten)? (2) zet de energiebewaking dan op **LG 1Ø, 3 kW**; (3) controleer *Verwarmer aan-temperatuur*
+resetten)? (2) zet de energiebewaking dan op **LG 3Ø, 3 kW** (de unit is 3-fasig; zo ingesteld op 27-11); (3) controleer *Verwarmer aan-temperatuur*
 (fabriek −5 °C; liever −10 °C of lager).
 *Aanvulling 27-11:* **Extern** is bedoeld voor een element van een ander merk, dat de LG via een uitgang aanstuurt.
 **LG 1Ø / LG 3Ø** is voor het eigen LG-element op 1 of 3 fasen. Volgens de handleiding hoort de instelling bij de
@@ -860,12 +887,13 @@ Marktprijs incl. btw (EnergyZero); daar komt per kWh nog de energiebelasting bij
 
 | Uren | Prijs incl. btw |
 |---|---|
-| 00–06 | **€ 0,26–0,29** (goedkoop) |
-| 07–10 | € 0,68–0,91 |
-| 10–14 | € 0,70–0,80 |
-| 14–20 | **€ 0,92–1,09** (duurst, 18:00 € 1,09) |
-| 20–21 | € 0,93 / € 0,69 |
-| 22–24 | € 0,35–0,40 |
+| 00–05 uur | **€ 0,26–0,29** (goedkoop) |
+| 06 uur | € 0,33 |
+| 07–09 uur | € 0,68–0,91 |
+| 10–13 uur | € 0,70–0,80 |
+| 14–19 uur | **€ 0,92–1,09** (duurst, 18:00 € 1,09) |
+| 20 / 21 uur | € 0,69 / € 0,50 |
+| 22–23 uur | € 0,35–0,40 |
 
 Weer: 's nachts ≈ 8 °C, overdag 6,5–7,8 °C, 's avonds 3–5 °C, RV 90–99 %, bewolkt.
 
@@ -915,15 +943,15 @@ Model vrijdag (vaste watertemperatuur, alleen de warmtepomp, marktprijs incl. bt
    woonkamer om 21:00 al onder 20,3 °C, dan om 21:00 terug.
 2. **22:00 tot vrijdag 07:00:** water **26 °C**, woonkamer-DT4 **22,0**, warm water terug naar **48 °C**. De auto
    ook in deze uren laden (00–06 € 0,31–0,36).
-3. **Vrijdag 07:00:** water **23 °C**, DT4 **21,5** (schema P). Zakt de woonkamer onder 20,8 °C, zet het water dan
+3. **Vrijdag 07:00:** water **23 °C**, DT4 **21,5**, warm water op **40 °C** zodat de boiler overdag niet bijwarmt (schema P). Zakt de woonkamer onder 20,8 °C, zet het water dan
    op 24. Wie 21 °C wil vasthouden, neemt schema N (water 24): ≈ € 1 duurder dan P, maar nog steeds goedkoper dan
    normaal.
 4. **Vrijdag 20:00:** water terug naar 24 (en 48 °C warm water als dat overdag lager stond). De prijzen van zaterdag
    komen vrijdag rond 13:00; is zaterdag ook duur, dan om 22:00 weer 26 / 22.
 5. **Ontsmetting vrijdag 12:00:** zonder element blijft de beurt op 55–58 °C hangen, midden in de dure uren en met
    voorrang voor warm water (de vloer krijgt dan niets). Tot de installateur is geweest: *Tank ontsmetting 2* op
-   **55 °C** (tijd 30 min als het menu dat toelaat), zodat de warmtepomp de beurt zelf afmaakt, en *Tank
-   ontsmetting 1* naar **1 uur 's nachts** (vrijdag 01:00, € 0,32). Na de reparatie terug naar vrijdag 12:00 en
+   **55 °C** (tijd 30–60 min als het menu dat toelaat), zodat de warmtepomp de beurt zelf afmaakt, en *Tank
+   ontsmetting 1* naar **1 uur 's nachts** (vrijdag 01:00, € 0,34). Na de reparatie terug naar vrijdag 12:00 en
    60 °C (§4.3). Lukt 55 °C niet in het menu, sla de ontsmetting deze week dan over (*Niet gebruiken*) en zet hem
    na de reparatie weer aan.
 
@@ -935,20 +963,20 @@ Model vrijdag (vaste watertemperatuur, alleen de warmtepomp, marktprijs incl. bt
 |---|---|
 | Lagere stooklijn + hysterese + DT4 als begrenzer | Van ≈ 50 naar ≈ 10–20 starts per etmaal bij 3 °C; compressor draait laag en lang. Dit is de grootste post: de COP van verwarming moet van ≈ 3 naar ≥ 4. |
 | Ontsmetting 67 → 60 °C | ≈ 60–90 kWh/jaar |
-| Warm water in het zonvenster 11–16 u + hysterese 4 | Hogere warmwater-COP (simulator: 1,8 → 2,2) en ≈ 2–3 kWh per dag eigen zonnestroom in plaats van netstroom |
+| Warm water in het zonvenster 11–16 u (voorjaar en zomer) + hysterese 4 | Hogere warmwater-COP (simulator: 1,8 → 2,2) en ≈ 2–3 kWh per dag eigen zonnestroom in plaats van netstroom |
 | Berging terugregelen | ≈ 50–150 kWh/jaar (afhankelijk van isolatie) |
 | Groepspompen lager + 's zomers uit | ≈ 50–200 kWh/jaar (buiten de LG-teller) |
 | Stille modus alleen 's nachts | Voorkomt elementgebruik bij vorst; klein maar positief |
 
 **Op basis van de gemeten COP:** dit jaar is tot nu toe 5.382 kWh warmte geleverd voor 2.404 kWh stroom
 (COP 2,2). Dezelfde warmte kost bij een jaar-COP van **3,5** ≈ 1.540 kWh en bij **4,0** ≈ 1.345 kWh.
-Dat is ≈ **850–1.050 kWh minder** over de eerste 10½ maand. Over een heel jaar komt dat neer op
+Dat is ≈ **860–1.060 kWh minder** over de eerste ruim 10 maanden. Over een heel jaar komt dat neer op
 ≈ 1.000 kWh of meer (≈ € 250+ bij € 0,25/kWh). De groepspompen komen daar nog bij, want die zitten niet
 in de LG-teller.
 
 **Simulator (geijkt op de meting, zie `docs/simulator.html`):**
 
-| Woonkamer 20 °C (eerste model, zie §1b voor de bijgewerkte cijfers) | Oude instellingen | Vast met het weer mee (zelf) | Advies installateur |
+| Woonkamer 20 °C (eerste model; stand 22-12: oud ≈ 3.120, zelf ≈ 2.830, installateur ≈ 2.770 kWh) | Oude instellingen | Vast met het weer mee (zelf) | Advies installateur |
 |---|---|---|---|
 | Stroom LG per jaar | ≈ 3.080 kWh | ≈ 2.650 kWh (**≈ −430**) | ≈ 2.710 kWh |
 | SCOP | ≈ 2,6 | ≈ 2,95 | ≈ 3,0 |
@@ -982,8 +1010,8 @@ Wacht daarna 2–3 dagen; vloerverwarming reageert traag.
 
 | Situatie (gemiddeld over een dag) | Actie |
 |---|---|
-| Woonkamer < 19,7 °C terwijl de DT4 blijft vragen | AI-correctie **+1** (of beide punten +1 °C) |
-| Woonkamer > 20,7 °C, of de DT4 schakelt vaak af | AI-correctie **−1** |
+| Woonkamer < 20,7 °C terwijl de DT4 blijft vragen | AI-correctie **+1** (of beide punten +1 °C) |
+| Woonkamer > 21,7 °C, of de DT4 schakelt vaak af | AI-correctie **−1** |
 | Alleen koud bij vorst, goed bij zacht weer | Alleen het −10 °C-punt +1 à 2 °C |
 | Alleen te warm bij zacht weer | Alleen het +10 °C-punt −0,5 à 1 °C (niet lager dan ≈ 20,5 °C: de herstartdrempel moet boven kamertemperatuur blijven) |
 
@@ -1043,13 +1071,12 @@ anode laten controleren.
 * **Elektrisch element in de toren:** de ABB-werkschakelaar staat aan (24-11), maar het element trekt geen stroom. Installateur: thermische beveiliging, groep en element controleren.
   Op 21-11 telde de LG ≈ 25 kWh voor het element, maar het trok geen stroom (Pulse). Zet intussen *Gebruik de
   tankverwarmer* op Niet gebruiken (§1b, 20 tot en met 23 november).
-* **Pulse per uur van 20-11 en 22-11:** liep het spookverbruik door na middernacht? Dan is de COP van 22-11 hoger dan 2,81.
+* ~~Pulse per uur van 20-11 en 22-11~~ ontvangen: geen spookverbruik na middernacht; de LG-teller klopte op 22-11 met de Pulse.
 * De **AI-correctie** die nu op het AI-icoon staat.
-* **Pulse-historie 21-11, 20:00–24:00** (per uur) en de **Gegevensregistratie** van die avond: draaide het 3 kW-element
-  echt, of telde de LG alleen? Zie §1b, 20 tot en met 23 november.
+* ~~Pulse-historie 21-11~~ ontvangen: de LG telde het element, maar het trok geen stroom (§1b, 20 tot en met 23 november).
 * Foto van het scherm **Roosters**: kan daar ook een watertemperatuur voor verwarmen worden ingepland?
-* **Bedrading van de DT4's:** wat schakelt welke thermostaat (LG-ingang en/of groepspomp)?
-* **Type en stand van de twee groepspompen**, en de **flowmeterstanden** per verdeler.
+* ~~Bedrading van de DT4's~~ bevestigd op 12-11: beide schakelen hun groepspomp en via het relais de LG (§5).
+* ~~Type en stand van de groepspompen~~ bekend (§6); nog open: de **flowmeterstanden** per verdeler.
 * Is de **berging** binnen de geïsoleerde schil, en moet die warm zijn?
 
 De optimale instellingen hangen **niet** af van deze punten. In de instelkaart (§12) staat bij elk punt
@@ -1071,7 +1098,7 @@ Vink af wat je gedaan hebt:
 - [ ] Kamerverwarming → *Verwarming temp. instelling* → **Invoer** laten staan
 - [ ] Kamerverwarming → *Waterverwarming temp. inst.* → **15 / 35**
 - [ ] Kamerverwarming → *Hysteresis Verwarmingswater* → **Aan −2,0 (laten) / Uit 3,0**
-- [ ] Kamerverwarming → *Verwarmer aan-temperatuur* → **laagst mogelijke buitentemperatuur** (welke waarde er nu ook staat)
+- [ ] Kamerverwarming → *Verwarmer aan-temperatuur* → **−10 °C** (of lager; nu −3 °C)
 - [ ] Kamerverwarming → *Pompinstelling in verwarming* → Tijdsinstelling **1 / 10** laten staan
 
 **B. Seizoensgebonden auto temp (stooklijn)**
@@ -1082,7 +1109,8 @@ Vink af wat je gedaan hebt:
 
 **C. Warm water**
 
-- [ ] *Tank ontsmettingsinstelling 2* → **60** / 10 / 1
+- [ ] *Tank ontsmettingsinstelling 2* → **60** / 10 / 1 zodra het element werkt. Tot dan: **55** / 30–60 / 1, met *Tank ontsmetting 1* op vrijdag **1 uur**
+- [ ] *Gebruik de tankverwarmer* → **Niet gebruiken** (noteer eerst de oude stand: Gebruik, Cyclus, 60 min)
 - [ ] *Tank instelling 2* → hysterese **4**
 - [ ] Hoofdscherm, douche-icoon → **48 °C** laten staan
 - [ ] Roosters en bewerken → **DHW**: in de winter leeg laten (boiler blijft op 48 °C; bijgesteld 18-11)
@@ -1120,8 +1148,8 @@ Zet daarna de woonkamer-DT4 terug op 21,5 °C.
 - [ ] Berging: 3 groepen terugregelen naar ± 16–18 °C (als de ruimte niet warm hoeft)
 - [ ] Slaapkamergroepen ± 50–60 % van het debiet van de woonkamergroepen
 - [ ] Groepspompen (OEG): knop indrukken tot de lampjes **II + III** branden (= HD1); na een dag de kamers en flowmeters controleren. Buiten het stookseizoen uit
-- [ ] Energiebewaking → elektrische verwarming afstemmen op wat er echt is aangesloten: het interne element en/of een element in de boiler
-- [ ] Element in de toren controleren: de ABB-werkschakelaar naast de toren, het element zelf en de thermische beveiliging. Werkt het niet, of moet het uit blijven? Dan *Gebruik de tankverwarmer* → **Niet gebruiken**, en de ontsmetting aanpassen aan wat de warmtepomp zelf haalt (de compressorlimiet is 58 °C). Of gebruik het element alleen voor de ontsmetting.
+- [ ] Energiebewaking → **LG 3Ø** (sinds 27-11); het vermogen (3 kW) laten bevestigen door de installateur
+- [ ] Element in de toren controleren: de ABB-werkschakelaar naast de toren, het element zelf en de thermische beveiliging. Het werkt niet (27-11): repareren. *Gebruik de tankverwarmer* blijft **Niet gebruiken** (zie C), en de ontsmetting aanpassen aan wat de warmtepomp zelf haalt (de compressorlimiet is 58 °C). Of gebruik het element alleen voor de ontsmetting.
 - [ ] WTW: bypassdrempel ≥ 23–24 °C, filters, luchtbalans
 
 ---
@@ -1133,12 +1161,12 @@ Laat de nieuwe instellingen **48 uur** ongemoeid. Controleer daarna dit:
 | Criterium | Waar aflezen | Doel | Zo niet |
 |---|---|---|---|
 | Starts per uur (bij ≤ 5 °C buiten) | Gegevensregistratie: tel de "Auto"-regels per uur (3 regels met dezelfde tijd = 1 start) | **≤ 1**, met draaitijden van ≥ 60 min | Hysterese Uit → **4,0**. Daarna controleren of de woonkamer-DT4 tussentijds afschakelt. |
-| Woonkamertemperatuur | DT4 woonkamer | **20,0 ± 0,5 °C**, en de DT4 vraagt vrijwel continu | Te koud: AI **+1**. Te warm: AI **−1**. |
+| Woonkamertemperatuur | DT4 woonkamer | **21,0 ± 0,5 °C**, en de DT4 vraagt vrijwel continu | Te koud: water **+1 °C** (bij AI: AI **+1**). Te warm: water **−1 °C** (bij AI: AI **−1**). |
 | Slaapkamers | thermometer/DT4 | **18,5–19 °C** | Groepen op de verdeler bijregelen |
-| COP (dag) | Samenvatting: Warmteafgifte ÷ Energie (Totaal), beide tabbladen **direct na elkaar** fotograferen | **≥ 4** bij 0–5 °C buiten (nulmeting: 2,7 vandaag, 3,1 november) | Stuur de cijfers op; dan zoeken we verder (debiet, buffer, ontdooien, stand-by) |
+| COP (dag) | Samenvatting: Warmteafgifte ÷ Energie (Totaal), beide tabbladen **direct na elkaar** fotograferen | **≈ 2,8–3,0** bij 0–3 °C, **≈ 3,5–4** bij 5–8 °C (nulmeting: 2,7 op 11-11, 3,1 november) | Stuur de cijfers op; dan zoeken we verder (debiet, buffer, ontdooien, stand-by) |
 | COP warm water (week) | idem, kolom DHW | **≥ 2,5** | Meestal ligt het dan aan de ontsmetting of het element |
 | Element | LG *Energie vandaag* naast de Pulse (live of per uur) | loopt de LG ≈ 3 kWh per uur op, terwijl de Pulse niet ≈ 3 kW hoger staat? Dan staat het element aan bij de LG, maar komt er geen stroom | Installateur: thermische beveiliging, groep en element meten |
-| Element (ontsmetting) | DHW-temperatuur op vrijdag vanaf 12:00 | stijgt boven 58 °C en haalt de ingestelde ontsmettingstemperatuur | blijft hangen op 55–58 °C → het element werkt niet (zo gezien op 27-11) |
+| Element (ontsmetting) | DHW-temperatuur op de ontsmettingsdag vanaf de starttijd | stijgt boven 58 °C en haalt de ingestelde ontsmettingstemperatuur | blijft hangen op 55–58 °C → het element werkt niet (zo gezien op 27-11) |
 
 **Om de optimalisatie af te ronden:** maak na 48 uur een foto van de Samenvatting (**Energie** en
 **Warmteafgifte**) en van twee schermen Gegevensregistratie. Noteer ook de gemiddelde buitentemperatuur.

@@ -13,7 +13,8 @@
 :root {
   --bg: #e9eeef; --panel: #f7f9f9; --panel-2: #eef2f3; --ink: #15242b; --muted: #5a6a71; --line: #c6d0d3;
   --copper: #b05f2c; --copper-soft: #f3e3d7; --cold: #2c71b0; --cold-soft: #dde9f4; --warm: #cf452d; --refr: #7a59b0;
-  --good: #2a8455; --warn: #a06f0a; --bad: #bb3628; --old: #7d8b91;
+  --good: #23744b; --warn: #875e08; --bad: #bb3628; --old: #66757b;
+  --copper-ink: #934c1f; --cold-ink: #245f94;
   --slab-t: #dfe5e7; --slab-l: #c9d2d5; --slab-r: #b8c3c7; --dev-t: #f4f6f6; --dev-l: #dbe1e3; --dev-r: #cdd5d8;
   --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -22,13 +23,13 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0f171b; --panel: #162127; --panel-2: #1b2930; --ink: #e2e9eb; --muted: #94a4ab; --line: #2b3b42;
   --copper: #d98a55; --copper-soft: #3a2a20; --cold: #5ea4e6; --cold-soft: #1c3142; --warm: #f0694f; --refr: #a98ae0;
-  --good: #4fbf84; --warn: #e0b03e; --bad: #ee6a5b; --old: #8a989e;
+  --good: #4fbf84; --warn: #e0b03e; --bad: #ee6a5b; --old: #8a989e; --copper-ink: #d98a55; --cold-ink: #5ea4e6;
   --slab-t: #26343b; --slab-l: #1d292f; --slab-r: #18232a; --dev-t: #34444c; --dev-l: #2a3940; --dev-r: #233138;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #0f171b; --panel: #162127; --panel-2: #1b2930; --ink: #e2e9eb; --muted: #94a4ab; --line: #2b3b42;
   --copper: #d98a55; --copper-soft: #3a2a20; --cold: #5ea4e6; --cold-soft: #1c3142; --warm: #f0694f; --refr: #a98ae0;
-  --good: #4fbf84; --warn: #e0b03e; --bad: #ee6a5b; --old: #8a989e;
+  --good: #4fbf84; --warn: #e0b03e; --bad: #ee6a5b; --old: #8a989e; --copper-ink: #d98a55; --cold-ink: #5ea4e6;
   --slab-t: #26343b; --slab-l: #1d292f; --slab-r: #18232a; --dev-t: #34444c; --dev-l: #2a3940; --dev-r: #233138;
   color-scheme: dark; }
 
@@ -46,7 +47,7 @@ button { font: inherit; }
 b { font-weight: 600; }
 
 header.top { display: flex; flex-direction: column; gap: 6px; }
-header .tag { font-family: var(--font-data); font-size: 0.78rem; color: var(--copper); letter-spacing: 0.04em; }
+header .tag { font-family: var(--font-data); font-size: 0.78rem; color: var(--copper-ink); letter-spacing: 0.04em; }
 header .sub { color: var(--muted); max-width: 72ch; }
 
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -81,8 +82,8 @@ header .sub { color: var(--muted); max-width: 72ch; }
 .scen { --c: var(--old); text-align: left; border: 1px solid var(--line); border-top: 5px solid var(--c); background: var(--panel); color: var(--ink); border-radius: 10px; padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .scen:hover { border-color: var(--c); }
 .scen[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--c); border-color: var(--c); }
-.scen.nu { --c: var(--copper); } .scen.advies { --c: var(--cold); } .scen.eigen { --c: var(--refr); }
-.scen .s-tag { font-family: var(--font-data); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c); font-weight: 500; }
+.scen.nu { --c: var(--copper); --ci: var(--copper-ink); } .scen.advies { --c: var(--cold); --ci: var(--cold-ink); } .scen.eigen { --c: var(--refr); }
+.scen .s-tag { font-family: var(--font-data); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ci, var(--c)); font-weight: 500; }
 .scen .s-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.1; }
 .scen .s-desc { font-size: 0.84rem; color: var(--muted); }
 .scen .s-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -124,8 +125,8 @@ header .sub { color: var(--muted); max-width: 72ch; }
 .todo .why2 { grid-column: 2; color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 520px) { .todo li { grid-template-columns: minmax(0, 1fr); } .todo .why2 { grid-column: 1; } }
 .badge { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 1px 7px; border-radius: 4px; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; vertical-align: 1px; }
-.badge.zelf { background: var(--copper-soft); color: var(--copper); }
-.badge.inst { background: var(--cold-soft); color: var(--cold); }
+.badge.zelf { background: var(--copper-soft); color: var(--copper-ink); }
+.badge.inst { background: var(--cold-soft); color: var(--cold-ink); }
 .badge.aanname { background: var(--panel-2); color: var(--muted); }
 table.tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
 table.tbl td, table.tbl th { padding: 6px 6px; border-bottom: 1px solid var(--panel-2); text-align: left; }
@@ -195,6 +196,7 @@ details.more > .more-body { padding: 0 20px 18px; display: flex; flex-direction:
 .adv-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .note { font-size: 0.84rem; color: var(--muted); max-width: 80ch; }
 .assume { padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; max-width: 95ch; }
+#chart { touch-action: pan-y; }
 .busy { font-size: 0.8rem; color: var(--muted); font-family: var(--font-data); min-height: 1.2em; }
 </style>
 <style>
@@ -221,7 +223,7 @@ table.tbl tr.change td.water::after { content: " ← wijzigen"; font-family: var
   <header class="top">
     <span class="tag">LG THERMA V · HN0913T · 9 kW · EELDERWOLDE</span>
     <h1>Therma V Simulator</h1>
-    <p class="sub">Rekent uit wat je warmtepomp doet bij ander weer en andere instellingen. Het model is afgestemd op je eigen metingen van 11 tot en met 23 november.</p>
+    <p class="sub">Rekent uit wat je warmtepomp doet bij ander weer en andere instellingen. Het model is afgestemd op je eigen metingen en vergeleken met de dagen van 11 tot en met 25 november.</p>
     <div class="topbar">
       <div class="ctl-inline"><span>Weergave</span>
         <div class="seg" id="mode-seg" role="group" aria-label="Weergave"><button type="button" data-v="eenvoudig">Eenvoudig</button><button type="button" data-v="expert">Expert</button></div>
@@ -504,7 +506,7 @@ function simulate(p, opt = {}) {
           const cop = copInst(p, To, Tlgout, Qhp, PmFull) * startF(compT) * (1 - 0.08 * frost) * k;
           Pel = Qhp / cop; state = 1;
           if (To <= p.heaterOn && Qhp >= 0.98 * Pm && Tbuf < target - 2) lowT += dt; else lowT = 0;
-          if (lowT > 1800) elem = true;
+          if (lowT > 1800 && p.elemOK) elem = true;
         }
         if (defrostT <= 0) frost += 1.4 * FI * (0.5 + 0.5 * clamp((Qhp + Qtank) / PmFull, 0, 1)) * dt / 3600;
         compT += dt;
@@ -567,7 +569,7 @@ function simulate(p, opt = {}) {
   let disHeat = 0, disEl = 0;
   if (p.disOn && p.disT > p.dhwSet) {
     const hpPart = Math.max(0, Math.min(p.disT, p.compLim) - p.dhwSet) * 180 * CP / 3600;
-    const elPart = Math.max(0, p.disT - Math.max(p.compLim, p.dhwSet)) * 180 * CP / 3600;
+    const elPart = p.elemOK ? Math.max(0, p.disT - Math.max(p.compLim, p.dhwSet)) * 180 * CP / 3600 : 0;
     const extraLoss = UAtank * (p.disT - p.dhwSet) / 2 * 12;
     const copD = copInst(p, To, Math.min(p.disT, p.compLim) + 5, 0.8 * PmFull, PmFull) * k;
     disHeat = (hpPart + elPart + extraLoss) / 7;
@@ -606,7 +608,7 @@ function calibrate(pBase, goal = 2.7) {
   return k;
 }
 
-/* ===================== WEERSVERWACHTING (met.no, Eelde) ===================== */
+/* ===================== OPGESLAGEN WEERSVERWACHTING (met.no, Eelde; reserve als live ophalen mislukt) ===================== */
 let FORECAST = {"updated": "2026-11-27T13:27:55Z", "src": "met.no", "days": [{"d": "2026-11-28", "n": 24, "tmin": -4.0, "tmax": 0.4, "tmean": -1.7, "rh": 90}, {"d": "2026-11-29", "n": 24, "tmin": 0.3, "tmax": 1.6, "tmean": 1.2, "rh": 91}, {"d": "2026-11-30", "n": 24, "tmin": 1.7, "tmax": 5.0, "tmean": 3.6, "rh": 98}, {"d": "2026-12-01", "n": 24, "tmin": 4.8, "tmax": 6.0, "tmean": 5.5, "rh": 89}, {"d": "2026-12-02", "n": 24, "tmin": 5.5, "tmax": 7.0, "tmean": 6.3, "rh": 90}, {"d": "2026-12-03", "n": 24, "tmin": 5.7, "tmax": 8.7, "tmean": 6.6, "rh": 89}, {"d": "2026-12-04", "n": 24, "tmin": 5.6, "tmax": 8.6, "tmean": 6.7, "rh": 89}, {"d": "2026-12-05", "n": 24, "tmin": 5.5, "tmax": 7.6, "tmean": 6.4, "rh": 92}, {"d": "2026-12-06", "n": 24, "tmin": 5.2, "tmax": 6.4, "tmean": 5.7, "rh": 94}, {"d": "2026-12-07", "n": 13, "tmin": 5.0, "tmax": 6.1, "tmean": 5.4, "rh": 94}]};
 
 /* ===================== INSTELLINGEN ===================== */
@@ -615,8 +617,8 @@ const HUIDIG = { hmode: 'ai', fixT: 25, fixFollow: false, roomGoal: 20, c1o: -10
   setA: 20, setB: 18.5, cr: 6, ot: 1, wiringA: 'beide', wiringB: 'beide', mA: 18, mB: 12, berg: 100, gpW: 20,
   dhwSet: 48, dhwHyst: 3, compLim: 58, disOn: true, disT: 67, dhwActive: 45, dhwStop: 30, dhwFrom: 0, dhwTo: 24 };
 const BASE = { Tout: 3, RH: 94, sun: 0, H: 115, emit: 1.1, gains: 350, wtwQ: 150, wtwEta: 90, bypass: false, inf: 50, dhwUse: 60,
-  pMinNom: 2.5, pNom: 9, calib: true, pvKWh: 5, baseLoad: 300, price: 0.27, feedIn: 0.05 };
-const HOUSE_KEYS = ['H', 'emit', 'gains', 'wtwQ', 'wtwEta', 'bypass', 'inf', 'dhwUse', 'pMinNom', 'pNom', 'calib', 'pvKWh', 'baseLoad', 'price', 'feedIn'];
+  pMinNom: 2.5, pNom: 9, calib: true, pvKWh: 5, baseLoad: 300, price: 0.27, feedIn: 0.05, elemOK: false };
+const HOUSE_KEYS = ['H', 'emit', 'gains', 'wtwQ', 'wtwEta', 'bypass', 'inf', 'dhwUse', 'pMinNom', 'pNom', 'calib', 'pvKWh', 'baseLoad', 'price', 'feedIn', 'elemOK'];
 const SCEN_KEYS = Object.keys(HUIDIG);
 const curveFor = g => g >= 21 ? [27, 22] : [26, 21];
 const SCN = {
@@ -627,18 +629,19 @@ const SCN = {
     desc: 'Vaste watertemperatuur die je met het weer meeverandert, thermostaat een halve graad boven je wens, stille modus uit, pompen laag.',
     build: g => ({ ...HUIDIG, hmode: 'vast', fixFollow: true, roomGoal: g, setA: g + 0.5, silent: false, gpW: 10 }) },
   advies: { name: 'Met de installateur', tag: 'Advies',
-    desc: 'De installateur verlaagt de stooklijn en past drie instellingen aan. Daarna past de warmtepomp zich zelf aan het weer aan.',
+    desc: 'De installateur verlaagt de stooklijn, repareert het element en past een paar instellingen aan. Daarna past de warmtepomp zich zelf aan het weer aan.',
     build: g => { const [a, b] = curveFor(g); return { ...HUIDIG, c1o: -10, c1t: a, c2o: 10, c2t: b, ai: 0, hOn: -2, hOff: 3, wMax: 35, silent: false,
-      setA: g + 0.5, mB: 10, berg: 50, gpW: 10, dhwHyst: 4, disT: 60, dhwFrom: 11, dhwTo: 16, heaterOn: -10 }; } } };
+      setA: g + 0.5, mB: 10, berg: 50, gpW: 10, dhwHyst: 4, disT: 60, heaterOn: -10 }; } } };
 const MEASURED = [
   { T: 3.0, cop: 2.72, s: 'oud', l: '11 nov' }, { T: 5.2, cop: 3.23, s: 'nu', l: '12 nov' },
   { T: 6.9, cop: 2.92, s: 'nu', l: '13 nov (met legionellabeurt)' }, { T: 3.5, cop: 2.98, s: 'nu', l: '14 nov, nacht' }, { T: 4.0, cop: 3.55, s: 'nu', l: '14 nov t/m 22:28 (huis warmt op naar 21 °C)' }, { T: 5.0, cop: 3.79, s: 'nu', l: '17 nov, hele dag (water 23 °C)' }, { T: 8.3, cop: 4.01, s: 'nu', l: '18 nov, hele dag (water 23 °C, zonnig)' }, { T: 5.5, cop: 3.72, s: 'nu', l: '19 nov t/m 19:30 (water 23 °C, LG-teller klopt met de Pulse)' },
-  { T: 3.2, cop: 2.59, s: 'nu', l: '20 nov (met ontsmetting, vanaf 19 nov 19:30)' }, { T: 3.1, cop: 2.81, s: 'nu', l: '22 nov, hele dag (LG-teller klopt met de Pulse)' }, { T: 2.0, cop: 2.87, s: 'nu', l: '23 nov, hele dag (LG-teller klopt met de Pulse)' }];
+  { T: 3.2, cop: 2.59, s: 'nu', l: '20 nov (met ontsmetting, vanaf 19 nov 19:30)' }, { T: 3.1, cop: 2.81, s: 'nu', l: '22 nov, hele dag (LG-teller klopt met de Pulse)' }, { T: 2.0, cop: 2.87, s: 'nu', l: '23 nov, hele dag (LG-teller klopt met de Pulse)' },
+  { T: -0.2, cop: 2.26, s: 'nu', l: '24 nov, hele dag (94 %, niet met de Pulse gecontroleerd)' }, { T: -1.2, cop: 2.49, s: 'nu', l: '25 nov t/m 11:25' }];
 const WHO = { hmode: 'zelf', fixFollow: 'zelf', roomGoal: 'zelf', fixT: 'zelf', ai: 'zelf', silent: 'zelf', setA: 'zelf', setB: 'zelf', cr: 'zelf', ot: 'zelf',
   mA: 'zelf', mB: 'zelf', berg: 'zelf', gpW: 'zelf', dhwSet: 'zelf', dhwFrom: 'zelf', dhwTo: 'zelf', wtwQ: 'zelf', bypass: 'zelf',
   c1o: 'inst', c1t: 'inst', c2o: 'inst', c2t: 'inst', ctrl: 'inst', hOn: 'inst', hOff: 'inst', wMax: 'inst', flowMode: 'inst', mpFix: 'inst', dT: 'inst',
   pumpMode: 'inst', pumpOn: 'inst', pumpOff: 'inst', heaterOn: 'inst', wiringA: 'inst', wiringB: 'inst', dhwHyst: 'inst', compLim: 'inst', disOn: 'inst',
-  disT: 'inst', dhwActive: 'inst', dhwStop: 'inst' };
+  disT: 'inst', dhwActive: 'inst', dhwStop: 'inst', elemOK: 'inst' };
 const WHO_LABEL = { zelf: 'zelf', inst: 'installateur', aanname: 'aanname' };
 
 const GROUPS = [['lijn', 'Regeling verwarming'], ['dt4', 'Thermostaten'], ['vloer', 'Vloerverwarming en pompen'], ['ww', 'Warm water'],
@@ -685,6 +688,7 @@ const C = [
   { id: 'pumpOn', g: 'wp', l: 'Pomp aan', min: 1, max: 10, step: 1, u: 'min', d: 0, show: p => p.pumpMode === 'interval' },
   { id: 'pumpOff', g: 'wp', l: 'Pomp uit', min: 1, max: 30, step: 1, u: 'min', d: 0, show: p => p.pumpMode === 'interval' },
   { id: 'heaterOn', g: 'wp', l: 'Elektrisch element toegestaan onder', min: -25, max: 5, step: 1, u: '°C', d: 0 },
+  { id: 'elemOK', g: 'wp', l: 'Elektrisch element werkt (defect sinds 27-11)', type: 'chk' },
   { id: 'H', g: 'woning', l: 'Warmteverlies woning', min: 50, max: 200, step: 5, u: 'W/K', d: 0, h: 'Afgestemd op 11–14 november.' },
   { id: 'emit', g: 'woning', l: 'Afgiftevermogen vloer', min: 0.6, max: 1.8, step: 0.05, u: '×', d: 2 },
   { id: 'gains', g: 'woning', l: 'Interne warmte (mensen, apparaten)', min: 0, max: 1000, step: 50, u: 'W', d: 0 },
@@ -706,14 +710,44 @@ const nf = (v, d = 1) => v == null || !isFinite(v) ? '–' : v.toLocaleString('n
 const sg = (v, d = 1) => (v > 0 ? '+' : '') + nf(v, d);
 const hhmm = s => { const m = Math.round(s / 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const tick = () => new Promise(res => setTimeout(res, 0));
-const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const todayStr = () => {
+  try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  catch (e) { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+};
 const dayLabel = ds => new Date(ds + 'T12:00:00').toLocaleDateString('nl-NL', { weekday: 'short', day: 'numeric', month: 'short' });
 const rhFor = T => T < 6 ? 90 : 82;
 
 /* ===================== TOESTAND ===================== */
-const DEF = { mode: 'eenvoudig', goal: 21, wx: 'morgen', Tout: 4, RH: 90, sun: 50, sel: 'nu', custom: null, customBase: 'nu', house: {} };
-let ST = { ...DEF };
-try { const s = JSON.parse(localStorage.getItem('thermav-sim-v2') || 'null'); if (s && typeof s === 'object') ST = { ...DEF, ...s, house: { ...(s.house || {}) } }; } catch (e) { /* geen opslag */ }
+const DEF = { mode: 'eenvoudig', goal: 21, wx: 'morgen', wxPref: null, Tout: 4, RH: 90, sun: 50, sel: 'nu', custom: null, customBase: 'nu', house: {} };
+/* Opgeslagen toestand alleen overnemen als elke waarde geldig is (oude versie, beschadigd of van een andere pagina). */
+function loadState() {
+  const o = { ...DEF, house: {} };
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem('thermav-sim-v2') || 'null'); } catch (e) { /* geen opslag */ }
+  if (!s || typeof s !== 'object') return o;
+  const ctl = id => C.find(c => c.id === id);
+  const val = (c, v) => {
+    if (!c) return undefined;
+    if (c.type === 'chk') return typeof v === 'boolean' ? v : undefined;
+    if (c.type === 'sel') return c.opts.some(([x]) => x === v) ? v : undefined;
+    return typeof v === 'number' && isFinite(v) ? clamp(v, c.min, c.max) : undefined;
+  };
+  if (s.mode === 'expert' || s.mode === 'eenvoudig') o.mode = s.mode;
+  if (s.goal === 20 || s.goal === 21) o.goal = s.goal;
+  const WX_IDS = ['morgen', 'nacht', 'grijs', 'zacht', 'vorst', 'streng', 'eigen'];
+  if (WX_IDS.includes(s.wx)) o.wx = s.wx;
+  if (WX_IDS.includes(s.wxPref)) o.wxPref = s.wxPref;
+  for (const [k, a, b] of [['Tout', -15, 20], ['RH', 40, 100], ['sun', 0, 1500]]) if (typeof s[k] === 'number' && isFinite(s[k])) o[k] = clamp(s[k], a, b);
+  if (s.custom && typeof s.custom === 'object') {
+    o.custom = { ...HUIDIG };
+    for (const k of SCEN_KEYS) { const v = val(ctl(k), s.custom[k]); if (v !== undefined) o.custom[k] = v; }
+  }
+  if (['oud', 'nu', 'advies'].includes(s.customBase)) o.customBase = s.customBase;
+  if (['oud', 'nu', 'advies'].includes(s.sel) || (s.sel === 'eigen' && o.custom)) o.sel = s.sel;
+  if (s.house && typeof s.house === 'object') for (const k of HOUSE_KEYS) { const v = val(ctl(k), s.house[k]); if (v !== undefined) o.house[k] = v; }
+  return o;
+}
+let ST = loadState();
 if (location.hash === '#expert' || location.hash === '#eenvoudig') ST.mode = location.hash.slice(1);
 function save() { try { localStorage.setItem('thermav-sim-v2', JSON.stringify(ST)); } catch (e) { /* geen opslag */ } }
 
@@ -956,11 +990,7 @@ function renderChart() {
   o += `<line x1="${cx}" x2="${cx}" y1="${m.t}" y2="${H - m.b}" style="stroke: var(--copper); stroke-width: 1.5"/>`;
   o += `<rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" style="fill: transparent; cursor: crosshair" id="chart-hit"/>`;
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Temperaturen en warmteafgifte over 24 uur">${o}</svg>`;
-  $('chart-legend').innerHTML = `<span><i style="background: var(--ink)"></i>woonkamer</span><span><i style="background: var(--muted)"></i>slaapkamers</span><span><i style="background: var(--cold)"></i>buffer / retour</span><span><i style="background: var(--warm)"></i>aanvoer LG</span><span><i style="background: var(--muted); opacity: 0.4"></i>warmteafgifte (kW, rechteras)</span><span><i style="background: var(--copper); opacity: 0.6"></i>warm water</span><span><i style="background: var(--refr); opacity: 0.6"></i>ontdooien</span>`;
-  const hit = $('chart-hit');
-  const pick = e => { const rc = hit.getBoundingClientRect(); const f = clamp((e.clientX - rc.left) / rc.width, 0, 1); setTime(Math.round(f * (s.length - 1))); };
-  hit.addEventListener('pointerdown', e => { pick(e); hit.setPointerCapture(e.pointerId); });
-  hit.addEventListener('pointermove', e => { if (e.buttons) pick(e); });
+  $('chart-legend').innerHTML = `<span><i style="background: var(--ink)"></i>woonkamer</span><span><i style="background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 7px)"></i>slaapkamers</span><span><i style="background: var(--cold)"></i>buffer / retour</span><span><i style="background: var(--warm)"></i>aanvoer LG</span><span><i style="background: var(--muted); opacity: 0.4"></i>warmteafgifte (kW, rechteras)</span><span><i style="background: var(--copper); opacity: 0.6"></i>warm water</span><span><i style="background: var(--refr); opacity: 0.6"></i>ontdooien</span>`;
 }
 
 
@@ -973,7 +1003,13 @@ function renderTop() {
     ? 'Eenvoudig: alleen wat je zelf kunt instellen, zonder installateur, met een advies voor de komende dagen.'
     : 'Expert: alle instellingen, ook die van de installateur, met tips, een jaarberekening en de rekendetails.';
 }
-function renderChips() {
+function keepFocus(box, fn) {
+  const a = document.activeElement, id = a && box.contains(a) ? a.dataset.id : null;
+  fn();
+  if (id) { const el = box.querySelector(`[data-id="${id}"]`); if (el) el.focus(); }
+}
+function renderChips() { keepFocus($('wx-chips'), renderChipsInner); }
+function renderChipsInner() {
   $('wx-chips').innerHTML = wxPresets().map(w => `<button type="button" class="chip" data-id="${w.id}" aria-pressed="${ST.wx === w.id}">${w.l}<small>${w.d}</small></button>`).join('')
     + (ST.wx === 'eigen' ? `<button type="button" class="chip" aria-pressed="true" disabled>Eigen weer<small>${nf(ST.Tout, 1)} °C · ${nf(ST.RH, 0)} %</small></button>` : '');
 }
@@ -983,7 +1019,7 @@ const WX_CTL = [
   { id: 'sun', l: 'Zon door de ramen (gemiddeld)', min: 0, max: 1500, step: 50, u: 'W', d: 0 }];
 function buildSliders() {
   $('wx-sliders').innerHTML = WX_CTL.map(c => `<div class="ctl"><label for="wx-${c.id}"><span>${c.l}</span><span class="val" id="wxv-${c.id}"></span></label><input type="range" id="wx-${c.id}" min="${c.min}" max="${c.max}" step="${c.step}">${c.h ? `<span class="help">${c.h}</span>` : ''}</div>`).join('');
-  for (const c of WX_CTL) $('wx-' + c.id).addEventListener('input', e => { ST[c.id] = +e.target.value; ST.wx = 'eigen'; renderSliders(); renderChips(); schedule(); });
+  for (const c of WX_CTL) $('wx-' + c.id).addEventListener('input', e => { ST[c.id] = +e.target.value; ST.wx = 'eigen'; ST.wxPref = 'eigen'; renderSliders(); renderChips(); schedule(); });
 }
 function renderSliders() {
   for (const c of WX_CTL) { $('wx-' + c.id).value = ST[c.id]; $('wxv-' + c.id).textContent = `${nf(ST[c.id], c.d)} ${c.u}`; }
@@ -1008,7 +1044,7 @@ function cardHTML(id) {
     <span class="s-sel">${ST.sel === id ? '● Getoond in het schema hieronder' : 'Klik om in het schema te bekijken'}</span></div>`;
 }
 function renderCards() {
-  $('cards').innerHTML = ids().map(cardHTML).join('');
+  keepFocus($('cards'), () => { $('cards').innerHTML = ids().map(cardHTML).join(''); });
   const w = wxPresets().find(x => x.id === ST.wx);
   const wl = w ? w.l.toLowerCase() : `${nf(ST.Tout, 1)} °C`;
   $('cop-hint').innerHTML = `Bij dit weer (${wl}, ${nf(ST.Tout, 1)} °C en ${nf(ST.RH, 0)} % luchtvochtigheid) haalt deze installatie een COP van ongeveer ${nf(R.nu.copLG, 1)}. Dat is normaal voor deze installatie bij dit weer; in de volgende stap staat waarom. Op een zachte dag van 10 °C wordt het ongeveer 4.`;
@@ -1045,7 +1081,7 @@ function renderCopStatic() {
   const r = RES, aux = r.elPump + r.elStandby;
   const items = [
     ['Het weer', `Hoe kouder de buitenlucht, hoe harder de warmtepomp moet pompen. Rond 0–5 °C met vochtige lucht vriest het buitendeel aan en moet hij ontdooien${r.defrosts > 0.5 ? `, bij dit weer ${nf(r.defrosts, 0)} keer per dag` : ''}.`],
-    ['Warm water', `De boiler op 48 °C, en eens per week 67 °C tegen legionella, haalt een COP van ongeveer ${nf(r.copDHW, 1)}. Dat telt mee in het getal op het display.`],
+    ['Warm water', `De boiler op ${nf(P.dhwSet, 0)} °C${P.disOn ? `, en eens per week ${nf(P.elemOK ? P.disT : Math.min(P.disT, P.compLim), 0)} °C tegen legionella${!P.elemOK && P.disT > P.compLim ? ' (hoger lukt niet zolang het element defect is)' : ''}` : ''}, haalt een COP van ongeveer ${nf(r.copDHW, 1)}. Dat telt mee in het getal op het display.`],
     ['Vast verbruik', `De interne pomp, de besturing en de verwarming van de compressor kosten samen ${nf(aux, 1)} kWh per dag, ook als er weinig te doen is. Je huis vraagt weinig warmte, dus dat weegt zwaar.`],
     ['Groot vermogen', 'De 9 kW-unit is ruim 2× zo groot als het huis nodig heeft. Hij draait kort op hoog vermogen en staat dan weer stil. Dat kost rendement. Draait hij lang achter elkaar, dan gaat het beter: op 14 november, toen het huis opwarmde naar 21 °C, haalde hij van 10:42 tot 22:28 een COP van 3,8.'],
     ['De meting', 'De LG berekent de geleverde warmte zelf uit een klein temperatuurverschil, en dat is niet heel nauwkeurig. Een kWh-meter op de groep van de warmtepomp in de meterkast geeft zekerheid.']];
@@ -1084,7 +1120,10 @@ function renderSetup() {
     html = `<div class="setup-cols"><div class="setup"><h3><span class="badge inst">installateur</span> Eenmalig door de installateur</h3>${todoList([
       ['Seizoensgebonden auto temp (stooklijn)', `buiten −10 °C → <b>${a} °C</b>, buiten +10 °C → <b>${b} °C</b>`, 'nu −10 → 45 °C en +20 → 19 °C'],
       ['Hysterese verwarmingswater', 'uit op <b>+3</b>, aan op −2 laten', 'nu −2 / +2: langere, rustigere beurten'],
-      ['Tank-ontsmetting (legionella)', '<b>60 °C</b>', 'nu 67 °C; alles boven 58 °C gaat elektrisch'],
+      ['Elektrisch element in de toren', '<b>repareren</b>', 'werkt niet (27-11): de ontsmetting blijft op 55–58 °C steken'],
+      ['Tank-ontsmetting (legionella)', '<b>60 °C</b> zodra het element werkt', 'nu 67 °C; tot de reparatie 55 °C met een langere tijd. Alles boven 58 °C gaat elektrisch'],
+      ['Gebruik de tankverwarmer', '<b>Niet gebruiken</b>', 'naverwarmen met de warmtepomp is ≈ 3× zuiniger'],
+      ['Kamerverwarming, Verwarmer aan-temperatuur', '<b>−10 °C</b>', 'nu −3 °C'],
       ['Tank instelling 2, hysterese', '<b>4</b>', 'nu 3'],
       ['Berging, aparte verdeler (3 groepen)', '<b>half dicht</b>', 'kan ook zelf']])}</div>
       <div class="setup"><h3><span class="badge zelf">zelf</span> Daarna zelf</h3>${todoList(selfRows(g, true))}</div></div>`;
@@ -1106,9 +1145,9 @@ function renderLive() {
     ['Woonkamer', nf(s.TA, 1) + ' °C'], ['Slaapkamers', nf(s.TB, 1) + ' °C'], ['Water naar de vloer', nf(s.Tbuf, 1) + ' °C'],
     ['Boiler', nf(s.Td, 1) + ' °C'], ['Thermostaat woonkamer', s.demA ? 'vraagt warmte' : 'tevreden'], ['IJs op buitendeel', nf((s.frost || 0) * 100, 0) + ' %']];
   $('live').innerHTML = rows.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('');
-  $('clock').textContent = hhmm(s.t); $('clock-title').textContent = hhmm(s.t);
+  $('clock').textContent = hhmm(s.t); $('clock-title').textContent = hhmm(s.t); $('time').setAttribute('aria-valuetext', hhmm(s.t));
 }
-function setTime(i) { timeIdx = clamp(i, 0, RES.series.length - 1); $('time').value = timeIdx; renderScene(); renderLive(); renderChart(); }
+function setTime(i) { if (!RES) return; timeIdx = clamp(i, 0, RES.series.length - 1); $('time').value = timeIdx; renderScene(); renderLive(); renderChart(); }
 function renderSelected() {
   renderCards(); renderCopStatic(); renderCopChart(); renderSetup();
   $('scene-title').textContent = `Zo draait je installatie: ${nameOf(ST.sel)}`;
@@ -1132,7 +1171,9 @@ function renderDiag() {
   if (P.silent) add('info', `Stille modus begrenst het vermogen op ≈ ${nf(r.Pm, 1)} kW.`);
   if (P.bypass) add('bad', 'De WTW-bypass staat open: de warmteterugwinning valt weg.');
   if (r.defrosts > 0.5) add('info', `${nf(r.defrosts, 0)} keer per dag ontdooien door ijs op het buitendeel. Normaal bij ${nf(P.Tout, 1)} °C en ${nf(P.RH, 0)} % luchtvochtigheid.`);
-  if (P.disOn && P.disT > P.compLim) add('info', `Legionellabeurt op ${nf(P.disT, 0)} °C: alles boven ${nf(P.compLim, 0)} °C gaat elektrisch (${nf(r.disEl * 7, 1)} kWh per week). 60 °C is genoeg.`);
+  if (P.disOn && P.disT > P.compLim) add(P.elemOK ? 'info' : 'warn', P.elemOK
+    ? `Legionellabeurt op ${nf(P.disT, 0)} °C: alles boven ${nf(P.compLim, 0)} °C gaat elektrisch (${nf(r.disEl * 7, 1)} kWh per week). 60 °C is genoeg.`
+    : `Legionellabeurt op ${nf(P.disT, 0)} °C, maar het element werkt niet: de boiler komt niet verder dan ${nf(P.compLim, 0)} °C. Tot de reparatie: ontsmetting op 55 °C met een langere tijd, buiten de dure uren.`);
   if (P.dhwFrom === 0 && P.dhwTo === 24 && P.pvKWh >= 15) add('info', 'Bij veel zonnestroom: laat de boiler ’s middags opwarmen (Roosters → DHW, 11:00 → 48 °C). Zet het doel na 16:00 niet lager dan 45 °C, anders is het water na de avonddouche lauw.');
   if (r.elGP > 0.6) add('info', `De groepspompen gebruiken ${nf(r.elGP, 2)} kWh per dag (niet in de LG-teller). Stand HD1 halveert dat ongeveer.`);
   if (P.wiringA === 'beide' && r.statAshare < 0.9) add(r.statAshare < 0.6 ? 'warn' : 'info', `De woonkamer-thermostaat zet de pomp beneden ${nf((1 - r.statAshare) * 100, 0)} % van de tijd uit. Zet de thermostaat iets hoger of het water iets lager, zodat de pomp blijft draaien.`);
@@ -1167,7 +1208,7 @@ function buildAdv() {
       if (ST.sel !== 'eigen') { ST.customBase = ST.sel; ST.custom = { ...scenOf(ST.sel) }; ST.sel = 'eigen'; }
       ST.custom[c.id] = v;
     }
-    syncAdv(); schedule();
+    P = paramsFor(ST.sel); syncAdv(); schedule();
   });
 }
 function syncAdv() {
@@ -1205,8 +1246,8 @@ async function computeForecast(token) {
   let txt = `<p class="big-advice">Zet het water nu op <b>${first.water} °C</b>${runs.length > 1 ? ` en vanaf ${dayLabel(runs[1].from.d)} op <b>${runs[1].water} °C</b>` : ''}.</p>`;
   txt += `<p>${runs.map(r => `${span(r)}: <b>${r.water} °C</b>`).join(' · ')}. Thermostaat woonkamer: <b>${nf(g + 0.5, 1)} °C</b>. Zet een nieuwe stand de avond ervoor om.</p>`;
   $('fc-summary').innerHTML = txt;
-  const tMin = Math.min(...rows.map(d => d.tmin)), tMax = Math.max(...rows.map(d => d.tmax));
-  const bar = d => `<span class="temp-bar" style="margin-left: ${(d.tmin - tMin) / (tMax - tMin) * 60}px; width: ${Math.max(4, (d.tmax - d.tmin) / (tMax - tMin) * 60)}px"></span>`;
+  const tMin = Math.min(...rows.map(d => d.tmin)), tMax = Math.max(...rows.map(d => d.tmax)), tSpan = (tMax - tMin) || 1;
+  const bar = d => `<span class="temp-bar" style="margin-left: ${(d.tmin - tMin) / tSpan * 60}px; width: ${Math.max(4, (d.tmax - d.tmin) / tSpan * 60)}px"></span>`;
   $('fc-table').innerHTML = `<thead><tr><th>Dag</th><th>Water op</th><th class="r">Buiten gem.</th><th class="opt">Min – max</th><th class="r opt">Luchtvocht.</th><th class="r">Verbruik</th><th class="r opt">≈ Kosten</th><th class="r opt">COP</th></tr></thead><tbody>${rows.map(d => `<tr class="${d.change ? 'change' : ''}"><td>${d.d === t ? '<b>Vandaag</b>' : dayLabel(d.d)}</td><td class="water">${d.water} °C</td><td class="r">${nf(d.tmean, 1)} °C</td><td class="opt"><span class="num">${nf(d.tmin, 0)} – ${nf(d.tmax, 0)} °C</span> ${bar(d)}</td><td class="r opt">${d.rh} %</td><td class="r">${nf(d.el, 0)} kWh</td><td class="r opt">€ ${nf(d.cost, 2)}</td><td class="r opt">${nf(d.cop, 1)}</td></tr>`).join('')}</tbody>`;
   const upd = new Date(FORECAST.updated);
   $('fc-note').textContent = `Weersverwachting van ${FORECAST.src || 'met.no'} voor Eelde, opgehaald op ${upd.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })} om ${upd.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' })}. Verder dan 3–4 dagen vooruit is een verwachting onzeker; kijk dan in je weerapp en gebruik de tabel hieronder. De watertemperatuur volgt het gemiddelde van die dag en de dag erna, omdat de vloer langzaam reageert. Verbruik en kosten zijn berekend met het model (gemiddelde stroomprijs € ${nf(house().price, 2)}).`;
@@ -1239,13 +1280,15 @@ async function computeCurves(token) {
 }
 let secToken = 0, secKey = '';
 async function runSecondary() {
-  const key = JSON.stringify([ST.goal, ST.house, ST.custom, todayStr()]);
+  const key = JSON.stringify([ST.goal, ST.house, ST.custom, todayStr(), K, FORECAST.updated]);
   if (key === secKey) return;
   secKey = key; const token = ++secToken;
   await computeForecast(token); await computeBands(token); await computeCurves(token);
 }
 
 /* ===================== JAAR ===================== */
+let yearKey = null;
+const curKey = () => JSON.stringify([ST.goal, ST.house, ST.custom, K]);
 async function runYear() {
   const btn = $('year-btn'); btn.disabled = true;
   const out = {};
@@ -1261,7 +1304,7 @@ async function runYear() {
     }
     out[id] = { el, heat, st, ytdE };
   }
-  btn.disabled = false; btn.textContent = 'Opnieuw berekenen';
+  btn.disabled = false; btn.textContent = 'Opnieuw berekenen'; yearKey = curKey();
   const pr = house().price, o = out.oud;
   $('year').innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Situatie</th><th class="r">Stroom per jaar</th><th class="r">≈ Kosten</th><th class="r">Besparing</th><th class="r">COP over het jaar</th><th class="r">Aan/uit per jaar</th></tr></thead><tbody>${Object.entries(out).map(([id, y]) => `<tr><td>${nameOf(id)}</td><td class="r">${nf(y.el, 0)} kWh</td><td class="r">€ ${nf(y.el * pr, 0)}</td><td class="r">${id === 'oud' ? '–' : `${nf(o.el - y.el, 0)} kWh · € ${nf((o.el - y.el) * pr, 0)}`}</td><td class="r">${nf(y.heat / y.el, 2)}</td><td class="r">${nf(y.st, 0)}</td></tr>`).join('')}</tbody></table></div>
     <p class="note">Gemiddeld weer van Eelde per maand, ${ST.goal} °C in de woonkamer, stroomprijs € ${nf(pr, 2)} per kWh. Controle: met de oude instellingen rekent het model van 1 januari tot en met 11 november ${nf(o.ytdE, 0)} kWh; de LG-teller gaf 2.404 kWh. Groepspompen en ventilatie staan niet op de LG-teller en zitten hier niet in.</p>`;
@@ -1270,21 +1313,22 @@ async function runYear() {
 /* ===================== MODELUITLEG ===================== */
 function renderAssume() {
   $('assume').innerHTML = [
-    `Afstemming: de rendementen van de compressor zijn vermenigvuldigd met ${nf(K, 2)}, zodat de oude instellingen bij het weer van 11 november (3,0 °C, 94 %) precies de gemeten COP van 2,7 geven. Daarna klopt het model ook met 12 november (gemeten 3,23, model 3,2) en de nacht van 14 november (gemeten 2,98, model 3,05).`,
+    `Afstemming: de rendementen van de compressor zijn vermenigvuldigd met ${nf(K, 2)}, zodat de oude instellingen bij het weer van 11 november (3,0 °C, 94 %) precies de gemeten COP van 2,7 geven. Controle (22 december): over de dagen van 12 tot en met 24 november met de nieuwe instellingen wijkt het berekende stroomverbruik samen ≈ 5 % af van de meting; per dag kan het tot ± 25 % schelen door wind, zon en het opwarmen of afkoelen van de vloer.`,
+    'Elektrisch element: staat op “werkt niet” (vastgesteld op 27 november). Het springt dan niet bij en de legionellabeurt stopt bij de compressorgrens van 58 °C. Zet het in “Alle instellingen” aan zodra het gerepareerd is.',
     'Compressor: rendement volgens Carnot met een deellastcorrectie; 9 kW bij A7/W35, minimaal ≈ 2,5 kW. Na een start is het rendement de eerste minuten lager.',
     'Ontdooien: ijsvorming groeit met de luchtvochtigheid en is het sterkst rond +1 °C; elke ontdooibeurt duurt 4 minuten en haalt warmte uit de buffer.',
     'Woning: twee zones (beneden met de woonkamer-thermostaat, boven met de slaapkamer-thermostaat), warmteverlies 115 W/K, WTW 150 m³/h met 90 % rendement, pvc-vloeren. Afgestemd op de dagwarmte van 11 en 12 november de 20,5 °C bij 23 °C water op 14 november en de 21,5 °C (begrensd door de thermostaat) bij 23 °C water op 17 en 18 november.',
     'Thermostaten: aan/uit met de ingestelde schakelfrequentie; beide schakelen hun eigen groepspomp en via het relais ook de warmtepomp.',
     'Warm water: 180 L boiler, ≈ 60 L per dag bij 40 °C (past bij het gemeten verbruik), wekelijkse legionellabeurt als gemiddelde per dag.',
-    'Bekende afwijking: bij een vaste watertemperatuur schakelt de echte LG harder (≈ 8 kW, 28 min aan, ≈ 100 min uit). Het model rekent met lager vermogen en minder starts; de COP komt wel overeen.',
-    'Weersverwachting: met.no voor Eelde, vastgelegd in de pagina op het moment van publiceren. De pagina kan zelf geen nieuwe verwachting ophalen.',
+    'Bekende afwijking: bij een vaste watertemperatuur schakelt de echte LG harder (≈ 8 kW, 28 min aan, ≈ 100 min uit). Het model rekent met lager vermogen en minder starts; de COP komt wel overeen. Het aantal starts is dus een indicatie.',
+    'Weersverwachting: live van Open-Meteo voor Eelde (10 dagen), opgehaald bij het openen van de pagina. Lukt dat niet, dan valt de pagina terug op de verwachting die erin is opgeslagen (met.no, 27 november).',
     'Kosten: voorbeeldprofiel voor een dynamisch tarief rond de ingestelde gemiddelde prijs, met eigen zonnestroom eerst voor het huishouden.'
   ].map(x => `<li>${x}</li>`).join('');
 }
 
 /* ===================== REKENEN EN START ===================== */
-let mainTimer = null;
-function schedule() { clearTimeout(mainTimer); $('busy').textContent = 'rekent…'; mainTimer = setTimeout(runMain, 120); }
+let mainTimer = null, READY = false;
+function schedule() { if (!READY) return; clearTimeout(mainTimer); $('busy').textContent = 'rekent…'; mainTimer = setTimeout(runMain, 120); }
 function runMain() {
   save();
   R = {};
@@ -1294,25 +1338,35 @@ function runMain() {
   if (!playing) timeIdx = pickTime(RES);
   $('busy').textContent = '';
   renderTop(); renderChips(); renderSliders(); renderSelected();
+  if (yearKey && yearKey !== curKey()) { yearKey = null; $('year').innerHTML = '<p class="note">De instellingen zijn veranderd. Klik op <b>Opnieuw berekenen</b> voor het jaar met de nieuwe instellingen.</p>'; }
   runSecondary();
 }
-function applyPreset(id) {
+function applyPreset(id, pref = true) {
   const w = wxPresets().find(x => x.id === id);
   if (!w) return false;
-  ST.wx = id; ST.Tout = w.Tout; ST.RH = w.RH; ST.sun = w.sun; return true;
+  ST.wx = id; if (pref) ST.wxPref = id; ST.Tout = w.Tout; ST.RH = w.RH; ST.sun = w.sun; return true;
+}
+/* De keuze van de gebruiker (wxPref) blijft bewaard, ook als die tijdelijk niet beschikbaar is (geen verwachting). */
+function applyPreferredWx() {
+  const want = ST.wxPref || ST.wx;
+  if (want === 'eigen') return;
+  if (!applyPreset(want, false)) applyPreset(wxPresets()[0].id, false);
 }
 function init() {
-  const wantWx = ST.wx, live = loadLiveForecast();
+  const live = loadLiveForecast();
+  if (!ST.wxPref) ST.wxPref = ST.wx;
   buildSliders(); buildAdv();
-  if (ST.wx !== 'eigen' && !applyPreset(ST.wx)) applyPreset(wxPresets()[0].id);
+  applyPreferredWx();
   renderTop();
-  $('mode-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST.mode = b.dataset.v; try { history.replaceState(null, '', '#' + ST.mode); } catch (er) { /* geen hash */ } save(); renderTop(); renderCopChart(); renderChart(); renderScene(); });
+  $('year-btn').disabled = true;
+  $('mode-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST.mode = b.dataset.v; try { history.replaceState(null, '', '#' + ST.mode); } catch (er) { /* geen hash */ } save(); renderTop(); if (RES) { renderCopChart(); renderChart(); renderScene(); } });
   $('goal-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ST.goal = +b.dataset.v; renderTop(); schedule(); });
   $('wx-chips').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (!b) return; applyPreset(b.dataset.id); renderChips(); renderSliders(); schedule(); });
   $('cards').addEventListener('click', e => { const c = e.target.closest('.scen'); if (c) selectScen(c.dataset.id); });
   $('cards').addEventListener('keydown', e => { const c = e.target.closest('.scen'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectScen(c.dataset.id); } });
   $('adv-reset').addEventListener('click', () => { ST.sel = ST.customBase || 'nu'; ST.custom = null; schedule(); });
   $('adv-tune').addEventListener('click', () => {
+    if (!READY) return;
     $('busy').textContent = 'stemt af…';
     setTimeout(() => {
       if (ST.sel !== 'eigen') { ST.customBase = ST.sel; ST.custom = { ...scenOf(ST.sel) }; ST.sel = 'eigen'; }
@@ -1324,23 +1378,30 @@ function init() {
   });
   $('time').addEventListener('input', e => setTime(+e.target.value));
   $('play').addEventListener('click', () => {
-    if (playing) { clearInterval(playing); playing = null; $('play').textContent = '▶'; return; }
-    $('play').textContent = '❚❚';
+    if (!RES) return;
+    if (playing) { clearInterval(playing); playing = null; $('play').textContent = '▶'; $('play').setAttribute('aria-label', 'Dag afspelen'); return; }
+    $('play').textContent = '❚❚'; $('play').setAttribute('aria-label', 'Afspelen stoppen');
     playing = setInterval(() => setTime((timeIdx + 2) % RES.series.length), 70);
   });
   $('year-btn').addEventListener('click', runYear);
   window.addEventListener('hashchange', () => { if (location.hash === '#expert' || location.hash === '#eenvoudig') { ST.mode = location.hash.slice(1); save(); renderTop(); } });
+  /* Dagverloop: schuiven met muis of vinger over de grafiek (luisteraars op het vaste element, niet op de SVG die steeds opnieuw wordt getekend). */
+  const chartEl = $('chart'); let scrub = false;
+  const pick = e => { const hit = $('chart-hit'); if (!hit || !RES) return; const rc = hit.getBoundingClientRect(); setTime(Math.round(clamp((e.clientX - rc.left) / rc.width, 0, 1) * (RES.series.length - 1))); };
+  chartEl.addEventListener('pointerdown', e => { if (!e.target.closest('#chart-hit')) return; scrub = true; try { chartEl.setPointerCapture(e.pointerId); } catch (er) { /* geen capture */ } pick(e); });
+  chartEl.addEventListener('pointermove', e => { if (scrub) pick(e); });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) chartEl.addEventListener(ev, () => { scrub = false; });
+  /* Alleen opnieuw tekenen als de breedte verandert, en buiten de ResizeObserver-callback. */
   if ('ResizeObserver' in window) {
-    new ResizeObserver(() => RES && renderChart()).observe($('chart'));
-    new ResizeObserver(() => RES && renderScene()).observe($('scene'));
-    new ResizeObserver(() => RES && renderCopChart()).observe($('cop-chart'));
+    const watch = (id, fn) => { let w = -1; new ResizeObserver(es => { const nw = Math.round(es[0].contentRect.width); if (nw === w) return; w = nw; requestAnimationFrame(() => RES && fn()); }).observe($(id)); };
+    watch('chart', renderChart); watch('scene', renderScene); watch('cop-chart', renderCopChart);
   }
   $('busy').textContent = 'weersverwachting ophalen…';
   live.then(ok => {
-    if (ok && wantWx !== 'eigen' && !applyPreset(wantWx)) applyPreset(wxPresets()[0].id);
+    if (ok && ST.wx !== 'eigen') applyPreferredWx();
     renderTop();
     $('busy').textContent = 'afstemmen op je metingen…';
-    setTimeout(() => { K = calibrate({ ...BASE, ...HUIDIG }); renderAssume(); runMain(); }, 30);
+    setTimeout(() => { K = calibrate({ ...BASE, ...HUIDIG }); renderAssume(); READY = true; $('year-btn').disabled = false; runMain(); }, 30);
   });
 }
 init();
