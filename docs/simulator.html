@@ -223,7 +223,7 @@ table.tbl tr.change td.water::after { content: " ← wijzigen"; font-family: var
   <header class="top">
     <span class="tag">LG THERMA V · HN0913T · 9 kW · EELDERWOLDE</span>
     <h1>Therma V Simulator</h1>
-    <p class="sub">Rekent uit wat je warmtepomp doet bij ander weer en andere instellingen. Het model is afgestemd op je eigen metingen en vergeleken met de dagen van 11 tot en met 25 november.</p>
+    <p class="sub">Rekent uit wat je warmtepomp doet bij ander weer en andere instellingen. Het model is afgestemd op je eigen metingen van 18 tot en met 23 november, waarvan het stroomverbruik met de Pulse is gecontroleerd.</p>
     <div class="topbar">
       <div class="ctl-inline"><span>Weergave</span>
         <div class="seg" id="mode-seg" role="group" aria-label="Weergave"><button type="button" data-v="eenvoudig">Eenvoudig</button><button type="button" data-v="expert">Expert</button></div>
@@ -373,9 +373,12 @@ function copInst(p, To, Tw, Q, Pm) {
   if (p.silent) eta *= 0.97;
   return Math.min(8, eta * (Tc + 273.15) / Math.max(8, Tc - Te));
 }
+/* Rijp op het buitendeel: het sterkst rond +1 °C en boven ≈ 5 °C bijna weg. Per ontdooibeurt (4 min) 6 kW warmte uit het
+   water (≈ 4 kg ijs) en 2 kW stroom. Vorm en waarden getoetst op de Pulse-perioden, zie tests/model.test.js. */
+const DEFROST_Q = 6, DEFROST_P = 2;
 function frostIndex(To, RH) {
   if (To > 8 || To < -20) return 0;
-  return Math.exp(-Math.pow((To - 1) / 5.5, 2)) * clamp((RH - 55) / 40, 0, 1);
+  return Math.exp(-Math.pow((To - 1) / (To > 1 ? 3 : 5.5), 2)) * clamp((RH - 55) / 40, 0, 1);
 }
 function mpOf(p, Q) {
   if (p.flowMode === 'vast') return p.mpFix;
@@ -491,7 +494,7 @@ function simulate(p, opt = {}) {
       if (comp) {
         const ramp = Pmin + (Pm - Pmin) * Math.min(1, compT / 1080);
         if (defrostT > 0) {
-          Qhp = -1.5; Pel = 1.0; state = 3; defrostT -= dt; mp = mpOf(p, 3);
+          Qhp = -DEFROST_Q; Pel = DEFROST_P; state = 3; defrostT -= dt; mp = mpOf(p, 3);
           if (dhw) { Qtank = Qhp; Qhp = 0; }
         } else if (dhw) {
           const Qd = Math.min(Math.min(0.9 * Pm, 6.5), Math.max(Pmin, ramp));
@@ -599,11 +602,18 @@ function simulate(p, opt = {}) {
   R.runShare = R.runSec / R.n;
   return R;
 }
-function calibrate(pBase, goal = 2.7) {
-  let k = 1;
-  for (let i = 0; i < 5; i++) {
-    const r = simulate(pBase, { k });
-    k = clamp(k * Math.pow(goal / r.copLG, 1.15), 0.3, 1.5);
+/* COP over een gemeten periode. De ontsmetting zit in het model als gemiddelde per dag; in een periode mét ontsmetting telt de hele beurt. */
+function periodCop(d, k) {
+  const p = { ...BASE, ...SCN.nu.build(21), fixFollow: false, fixT: d.water, setA: d.setA ?? 21.5, Tout: d.T, RH: d.RH, sun: d.sun };
+  const r = simulate(p, { k, fast: true }), f = d.uren / 24, dis = d.ontsmetting ? 7 : 0;
+  return ((r.heatTotal - r.disHeat) * f + dis * r.disHeat) / ((r.elLG - r.disEl) * f + dis * r.disEl);
+}
+/* Eén factor op het rendement, zodat de COP over de perioden gemiddeld klopt (meetkundig). */
+function calibrate(periods = PULSE) {
+  let k = 0.85;
+  for (let i = 0; i < 4; i++) {
+    const e = periods.reduce((a, d) => a + Math.log(d.warmte / d.stroom / periodCop(d, k)), 0) / periods.length;
+    k = clamp(k * Math.exp(1.1 * e), 0.3, 1.5);
   }
   return k;
 }
@@ -637,6 +647,17 @@ const MEASURED = [
   { T: 6.9, cop: 2.92, s: 'nu', l: '13 nov (met legionellabeurt)' }, { T: 3.5, cop: 2.98, s: 'nu', l: '14 nov, nacht' }, { T: 4.0, cop: 3.55, s: 'nu', l: '14 nov t/m 22:28 (huis warmt op naar 21 °C)' }, { T: 5.0, cop: 3.79, s: 'nu', l: '17 nov, hele dag (water 23 °C)' }, { T: 8.3, cop: 4.01, s: 'nu', l: '18 nov, hele dag (water 23 °C, zonnig)' }, { T: 5.5, cop: 3.72, s: 'nu', l: '19 nov t/m 19:30 (water 23 °C, LG-teller klopt met de Pulse)' },
   { T: 3.2, cop: 2.59, s: 'nu', l: '20 nov (met ontsmetting, vanaf 19 nov 19:30)' }, { T: 3.1, cop: 2.81, s: 'nu', l: '22 nov, hele dag (LG-teller klopt met de Pulse)' }, { T: 2.0, cop: 2.87, s: 'nu', l: '23 nov, hele dag (LG-teller klopt met de Pulse)' },
   { T: -0.2, cop: 2.26, s: 'nu', l: '24 nov, hele dag (94 %, niet met de Pulse gecontroleerd)' }, { T: -1.2, cop: 2.49, s: 'nu', l: '25 nov t/m 11:25' }];
+/* Perioden waarin de LG-stroomteller met de Pulse is gecontroleerd; hierop wordt het model afgestemd. Weer: Open-Meteo-archief, Eelde.
+   sun = nuttige zon in huis (geschat: 240 W per kWh/m² straling per dag); water op 20–23 november 24 °C volgens de tabel (aangenomen). */
+const PULSE = [
+  { l: '18 nov', T: 8.0, RH: 86, sun: 180, water: 23, uren: 24, stroom: 9.5, warmte: 38.1 },
+  { l: '19 nov t/m 19:30', T: 5.5, RH: 97, sun: 30, water: 23, uren: 19.5, stroom: 7.1, warmte: 26.4 },
+  { l: '19 nov 19:30 t/m 20 nov', T: 3.2, RH: 89, sun: 310, water: 24, uren: 28.5, stroom: 21.0, warmte: 54.3, ontsmetting: true },
+  { l: '22 nov', T: 3.1, RH: 85, sun: 270, water: 24, uren: 24, stroom: 25.5, warmte: 71.6 },
+  { l: '23 nov', T: 2.0, RH: 84, sun: 160, water: 24, uren: 24, stroom: 22.9, warmte: 65.7 }];
+/* Uitkomst van calibrate() op PULSE. Vastgelegd, zodat de pagina niet bij elk bezoek hoeft af te stemmen; tests/model.test.js bewaakt dat hij klopt.
+   Verander je het model of de metingen: draai `npm run kalibreer` en zet de nieuwe waarde hier neer. */
+const K_FIT = 0.836;
 const WHO = { hmode: 'zelf', fixFollow: 'zelf', roomGoal: 'zelf', fixT: 'zelf', ai: 'zelf', silent: 'zelf', setA: 'zelf', setB: 'zelf', cr: 'zelf', ot: 'zelf',
   mA: 'zelf', mB: 'zelf', berg: 'zelf', gpW: 'zelf', dhwSet: 'zelf', dhwFrom: 'zelf', dhwTo: 'zelf', wtwQ: 'zelf', bypass: 'zelf',
   c1o: 'inst', c1t: 'inst', c2o: 'inst', c2t: 'inst', ctrl: 'inst', hOn: 'inst', hOff: 'inst', wMax: 'inst', flowMode: 'inst', mpFix: 'inst', dT: 'inst',
@@ -689,7 +710,7 @@ const C = [
   { id: 'pumpOff', g: 'wp', l: 'Pomp uit', min: 1, max: 30, step: 1, u: 'min', d: 0, show: p => p.pumpMode === 'interval' },
   { id: 'heaterOn', g: 'wp', l: 'Elektrisch element toegestaan onder', min: -25, max: 5, step: 1, u: '°C', d: 0 },
   { id: 'elemOK', g: 'wp', l: 'Elektrisch element werkt (defect sinds 27-11)', type: 'chk' },
-  { id: 'H', g: 'woning', l: 'Warmteverlies woning', min: 50, max: 200, step: 5, u: 'W/K', d: 0, h: 'Afgestemd op 11–14 november.' },
+  { id: 'H', g: 'woning', l: 'Warmteverlies woning', min: 50, max: 200, step: 5, u: 'W/K', d: 0, h: 'Geschat uit de dagwarmte van 11–18 november.' },
   { id: 'emit', g: 'woning', l: 'Afgiftevermogen vloer', min: 0.6, max: 1.8, step: 0.05, u: '×', d: 2 },
   { id: 'gains', g: 'woning', l: 'Interne warmte (mensen, apparaten)', min: 0, max: 1000, step: 50, u: 'W', d: 0 },
   { id: 'wtwQ', g: 'woning', l: 'Ventilatie (WTW)', min: 50, max: 400, step: 10, u: 'm³/h', d: 0 },
@@ -700,7 +721,7 @@ const C = [
   { id: 'baseLoad', g: 'zon', l: 'Overig huishoudverbruik', min: 100, max: 1000, step: 50, u: 'W', d: 0 },
   { id: 'price', g: 'zon', l: 'Gemiddelde stroomprijs', min: 0.15, max: 0.45, step: 0.01, u: '€/kWh', d: 2 },
   { id: 'feedIn', g: 'zon', l: 'Waarde teruggeleverde stroom', min: 0, max: 0.30, step: 0.01, u: '€/kWh', d: 2 },
-  { id: 'calib', g: 'model', l: 'Afstemmen op de meting van 11 november', type: 'chk' },
+  { id: 'calib', g: 'model', l: 'Afstemmen op de met de Pulse gecontroleerde dagen', type: 'chk' },
   { id: 'pMinNom', g: 'model', l: 'Minimaal compressorvermogen', min: 1.5, max: 4, step: 0.1, u: 'kW', d: 1 },
   { id: 'pNom', g: 'model', l: 'Nominaal vermogen (A7/W35)', min: 7, max: 10, step: 0.5, u: 'kW', d: 1 }];
 
@@ -751,7 +772,7 @@ let ST = loadState();
 if (location.hash === '#expert' || location.hash === '#eenvoudig') ST.mode = location.hash.slice(1);
 function save() { try { localStorage.setItem('thermav-sim-v2', JSON.stringify(ST)); } catch (e) { /* geen opslag */ } }
 
-let K = 1, R = {}, P = null, RES = null, BASE_RES = null, timeIdx = 540, playing = null;
+let K = K_FIT, R = {}, P = null, RES = null, BASE_RES = null, timeIdx = 540, playing = null;
 const house = () => ({ ...BASE, ...ST.house });
 const kNow = () => (house().calib ? K : 1);
 const ids = () => ['oud', 'nu', 'advies', ...(ST.custom ? ['eigen'] : [])];
@@ -1313,10 +1334,11 @@ async function runYear() {
 /* ===================== MODELUITLEG ===================== */
 function renderAssume() {
   $('assume').innerHTML = [
-    `Afstemming: de rendementen van de compressor zijn vermenigvuldigd met ${nf(K, 2)}, zodat de oude instellingen bij het weer van 11 november (3,0 °C, 94 %) precies de gemeten COP van 2,7 geven. Controle (22 december): over de dagen van 12 tot en met 24 november met de nieuwe instellingen wijkt het berekende stroomverbruik samen ≈ 5 % af van de meting; per dag kan het tot ± 25 % schelen door wind, zon en het opwarmen of afkoelen van de vloer.`,
+    `Afstemming: de rendementen van de compressor zijn vermenigvuldigd met ${nf(K_FIT, 2)}, zodat de COP gemiddeld klopt over vijf perioden van 18 tot en met 23 november waarin de LG-stroomteller met de Pulse is gecontroleerd. Per periode wijkt de COP hooguit ≈ 12 % af. De oude instellingen op 11 november zitten niet in de afstemming en komen toch goed uit: gemeten 2,72, berekend 2,74.`,
+    'Verbruik per dag: de vloer slaat warmte op en geeft die later af. Op een losse dag kan het berekende verbruik daardoor een derde tot de helft afwijken; over de hele week van 17 tot en met 23 november was het verschil ≈ 3 %. De warmte meet de LG zelf; die is niet onafhankelijk gecontroleerd.',
     'Elektrisch element: staat op “werkt niet” (vastgesteld op 27 november). Het springt dan niet bij en de legionellabeurt stopt bij de compressorgrens van 58 °C. Zet het in “Alle instellingen” aan zodra het gerepareerd is.',
     'Compressor: rendement volgens Carnot met een deellastcorrectie; 9 kW bij A7/W35, minimaal ≈ 2,5 kW. Na een start is het rendement de eerste minuten lager.',
-    'Ontdooien: ijsvorming groeit met de luchtvochtigheid en is het sterkst rond +1 °C; elke ontdooibeurt duurt 4 minuten en haalt warmte uit de buffer.',
+    'Ontdooien: ijsvorming groeit met de luchtvochtigheid en is het sterkst rond +1 °C; boven ≈ 5 °C speelt het bijna geen rol. Een ontdooibeurt duurt 4 minuten, haalt ≈ 6 kW warmte uit het water en kost ≈ 2 kW stroom.',
     'Woning: twee zones (beneden met de woonkamer-thermostaat, boven met de slaapkamer-thermostaat), warmteverlies 115 W/K, WTW 150 m³/h met 90 % rendement, pvc-vloeren. Afgestemd op de dagwarmte van 11 en 12 november de 20,5 °C bij 23 °C water op 14 november en de 21,5 °C (begrensd door de thermostaat) bij 23 °C water op 17 en 18 november.',
     'Thermostaten: aan/uit met de ingestelde schakelfrequentie; beide schakelen hun eigen groepspomp en via het relais ook de warmtepomp.',
     'Warm water: 180 L boiler, ≈ 60 L per dag bij 40 °C (past bij het gemeten verbruik), wekelijkse legionellabeurt als gemiddelde per dag.',
@@ -1400,8 +1422,8 @@ function init() {
   live.then(ok => {
     if (ok && ST.wx !== 'eigen') applyPreferredWx();
     renderTop();
-    $('busy').textContent = 'afstemmen op je metingen…';
-    setTimeout(() => { K = calibrate({ ...BASE, ...HUIDIG }); renderAssume(); READY = true; $('year-btn').disabled = false; runMain(); }, 30);
+    $('busy').textContent = 'rekent…';
+    setTimeout(() => { renderAssume(); READY = true; $('year-btn').disabled = false; runMain(); }, 30);
   });
 }
 init();

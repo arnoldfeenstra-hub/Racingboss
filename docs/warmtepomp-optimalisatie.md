@@ -20,12 +20,13 @@ Wat nu geldt:
 | *Gebruik de tankverwarmer* | advies **Niet gebruiken** | Nog niet bevestigd dat dit zo staat |
 | *Verwarmer aan-temperatuur* | −3 °C; advies **−10 °C** | |
 | Energiebewaking | **LG 3Ø, 3 kW** (sinds 27-11) | De installateur bevestigt het vermogen van het element |
-| Legionella-ontsmetting | tot de reparatie: **55 °C, 30–60 min, vrijdag 01:00** | Na de reparatie: **60 °C, 10 min, vrijdag 12:00** (§4.3) |
+| Legionella-ontsmetting | advies tot de reparatie: **55 °C, 30–60 min, vrijdag 01:00** | Nog niet bevestigd dat dit zo staat (was 67 °C, vrijdag 12:00). Na de reparatie: **60 °C, 10 min, vrijdag 12:00** (§4.3) |
 | Dure dagen (dynamisch tarief) | 's nachts voorladen (water +2 °C, DT4 22), overdag water 23 °C en de boiler niet bijwarmen | Uitgewerkt voor 3 en 4 december (§7b) |
 
-Gemeten COP met deze stand (november): ≈ 2,8–3,0 bij 0–3 °C en ≈ 3,5–4 bij 5–8 °C. De simulator (stand 22-12,
-21 °C in de woonkamer) rekent ≈ 3.040 kWh per jaar op de LG-teller, tegen ≈ 3.360 kWh met de oude instellingen
-en ≈ 2.950 kWh met de installateur.
+Gemeten COP met deze stand (november): ≈ 2,8–2,9 bij 2–3 °C en ≈ 3,7–4 bij 5–8 °C. Op een zeer vochtige dag rond 0 °C
+(24-11) was het 2,26; die dag is niet met de Pulse gecontroleerd. De simulator is op 22-12 opnieuw afgestemd, op de
+dagen die wel met de Pulse zijn gecontroleerd. Bij 21 °C in de woonkamer rekent hij ≈ 2.960 kWh per jaar op de
+LG-teller, tegen ≈ 3.230 kWh met de oude instellingen en ≈ 2.880 kWh met de installateur.
 
 **Voor de installateur:** element en thermische beveiliging, vermogen voor de energiebewaking, *Gebruik de
 tankverwarmer*, *Verwarmer aan-temperatuur*, en de ontsmetting terug naar 60 °C.
@@ -976,7 +977,7 @@ in de LG-teller.
 
 **Simulator (geijkt op de meting, zie `docs/simulator.html`):**
 
-| Woonkamer 20 °C (eerste model; stand 22-12: oud ≈ 3.120, zelf ≈ 2.830, installateur ≈ 2.770 kWh) | Oude instellingen | Vast met het weer mee (zelf) | Advies installateur |
+| Woonkamer 20 °C (eerste model; stand 22-12: oud ≈ 3.020, zelf ≈ 2.770, installateur ≈ 2.710 kWh) | Oude instellingen | Vast met het weer mee (zelf) | Advies installateur |
 |---|---|---|---|
 | Stroom LG per jaar | ≈ 3.080 kWh | ≈ 2.650 kWh (**≈ −430**) | ≈ 2.710 kWh |
 | SCOP | ≈ 2,6 | ≈ 2,95 | ≈ 3,0 |

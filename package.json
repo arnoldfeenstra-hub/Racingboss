@@ -1,0 +1,12 @@
+{
+  "name": "therma-v-simulator",
+  "private": true,
+  "description": "Tests voor de Therma V-simulator en het adviesdocument in docs/",
+  "scripts": {
+    "test": "node --test tests/model.test.js tests/document.test.js tests/pagina.test.js",
+    "test:snel": "node --test tests/model.test.js tests/document.test.js",
+    "test:pagina": "node --test tests/pagina.test.js",
+    "kalibreer": "node tests/kalibreer.js"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}
