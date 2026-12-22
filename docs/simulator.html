@@ -627,7 +627,7 @@ const HUIDIG = { hmode: 'ai', fixT: 25, fixFollow: false, roomGoal: 20, c1o: -10
   setA: 20, setB: 18.5, cr: 6, ot: 1, wiringA: 'beide', wiringB: 'beide', mA: 18, mB: 12, berg: 100, gpW: 20,
   dhwSet: 48, dhwHyst: 3, compLim: 58, disOn: true, disT: 67, dhwActive: 45, dhwStop: 30, dhwFrom: 0, dhwTo: 24 };
 const BASE = { Tout: 3, RH: 94, sun: 0, H: 115, emit: 1.1, gains: 350, wtwQ: 150, wtwEta: 90, bypass: false, inf: 50, dhwUse: 60,
-  pMinNom: 2.5, pNom: 9, calib: true, pvKWh: 5, baseLoad: 300, price: 0.27, feedIn: 0.05, elemOK: false };
+  pMinNom: 2.5, pNom: 9, calib: true, pvKWh: 5, baseLoad: 400, price: 0.42, feedIn: 0.05, elemOK: false };
 const HOUSE_KEYS = ['H', 'emit', 'gains', 'wtwQ', 'wtwEta', 'bypass', 'inf', 'dhwUse', 'pMinNom', 'pNom', 'calib', 'pvKWh', 'baseLoad', 'price', 'feedIn', 'elemOK'];
 const SCEN_KEYS = Object.keys(HUIDIG);
 const curveFor = g => g >= 21 ? [27, 22] : [26, 21];
@@ -717,9 +717,9 @@ const C = [
   { id: 'wtwEta', g: 'woning', l: 'Rendement WTW', min: 50, max: 95.5, step: 0.5, u: '%', d: 1 },
   { id: 'bypass', g: 'woning', l: 'WTW-bypass open', type: 'chk' },
   { id: 'inf', g: 'woning', l: 'Kieren (infiltratie)', min: 0, max: 200, step: 10, u: 'm³/h', d: 0 },
-  { id: 'pvKWh', g: 'zon', l: 'Zonnestroom vandaag', min: 0, max: 50, step: 1, u: 'kWh', d: 0, h: 'Grijze novemberdag ≈ 3–6 kWh.' },
-  { id: 'baseLoad', g: 'zon', l: 'Overig huishoudverbruik', min: 100, max: 1000, step: 50, u: 'W', d: 0 },
-  { id: 'price', g: 'zon', l: 'Gemiddelde stroomprijs', min: 0.15, max: 0.45, step: 0.01, u: '€/kWh', d: 2 },
+  { id: 'pvKWh', g: 'zon', l: 'Zonnestroom vandaag', min: 0, max: 50, step: 1, u: 'kWh', d: 0, h: 'Gemeten in 2026: november gemiddeld ≈ 10, december ≈ 3,5 kWh per dag; een grijze dag 1–2.' },
+  { id: 'baseLoad', g: 'zon', l: 'Overig huishoudverbruik', min: 100, max: 1000, step: 50, u: 'W', d: 0, h: 'Zonder warmtepomp en auto. Gemeten in november: ≈ 9 kWh per dag (≈ 400 W gemiddeld).' },
+  { id: 'price', g: 'zon', l: 'Gemiddelde stroomprijs', min: 0.15, max: 0.90, step: 0.01, u: '€/kWh', d: 2, h: 'Betaald in november en december 2026, zonder de auto: ≈ € 0,42. Over heel 2026, gewogen naar wanneer de warmtepomp draait: ≈ € 0,31.' },
   { id: 'feedIn', g: 'zon', l: 'Waarde teruggeleverde stroom', min: 0, max: 0.30, step: 0.01, u: '€/kWh', d: 2 },
   { id: 'calib', g: 'model', l: 'Afstemmen op de met de Pulse gecontroleerde dagen', type: 'chk' },
   { id: 'pMinNom', g: 'model', l: 'Minimaal compressorvermogen', min: 1.5, max: 4, step: 0.1, u: 'kW', d: 1 },
@@ -830,8 +830,9 @@ function wxPresets() {
 }
 
 /* ===================== KOSTEN ===================== */
+/* Gemiddeld prijsverloop per uur, 1 november t/m 22 december 2026 (EnergyZero-uurprijzen incl. btw + € 0,135 belasting en opslag). */
 const PRICE_SHAPE = (() => {
-  const m = [0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 1.0, 1.15, 1.15, 1.15, 0.92, 0.92, 0.92, 0.92, 0.92, 0.92, 1.05, 1.22, 1.22, 1.22, 1.22, 0.98, 0.98, 0.98];
+  const m = [0.89, 0.88, 0.86, 0.85, 0.84, 0.85, 0.92, 1.03, 1.11, 1.09, 1.03, 0.99, 0.97, 0.99, 1.03, 1.10, 1.16, 1.20, 1.18, 1.14, 1.06, 0.99, 0.95, 0.90];
   const avg = m.reduce((a, b) => a + b, 0) / 24;
   return m.map(x => x / avg);
 })();
@@ -1328,7 +1329,7 @@ async function runYear() {
   btn.disabled = false; btn.textContent = 'Opnieuw berekenen'; yearKey = curKey();
   const pr = house().price, o = out.oud;
   $('year').innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Situatie</th><th class="r">Stroom per jaar</th><th class="r">≈ Kosten</th><th class="r">Besparing</th><th class="r">COP over het jaar</th><th class="r">Aan/uit per jaar</th></tr></thead><tbody>${Object.entries(out).map(([id, y]) => `<tr><td>${nameOf(id)}</td><td class="r">${nf(y.el, 0)} kWh</td><td class="r">€ ${nf(y.el * pr, 0)}</td><td class="r">${id === 'oud' ? '–' : `${nf(o.el - y.el, 0)} kWh · € ${nf((o.el - y.el) * pr, 0)}`}</td><td class="r">${nf(y.heat / y.el, 2)}</td><td class="r">${nf(y.st, 0)}</td></tr>`).join('')}</tbody></table></div>
-    <p class="note">Gemiddeld weer van Eelde per maand, ${ST.goal} °C in de woonkamer, stroomprijs € ${nf(pr, 2)} per kWh. Controle: met de oude instellingen rekent het model van 1 januari tot en met 11 november ${nf(o.ytdE, 0)} kWh; de LG-teller gaf 2.404 kWh. Groepspompen en ventilatie staan niet op de LG-teller en zitten hier niet in.</p>`;
+    <p class="note">Gemiddeld weer van Eelde per maand, ${ST.goal} °C in de woonkamer, stroomprijs € ${nf(pr, 2)} per kWh (de winterprijs; over heel 2026 was het ≈ € 0,31, dan zijn de bedragen evenredig lager). Controle: met de oude instellingen rekent het model van 1 januari tot en met 11 november ${nf(o.ytdE, 0)} kWh; de LG-teller gaf 2.404 kWh. Groepspompen en ventilatie staan niet op de LG-teller en zitten hier niet in.</p>`;
 }
 
 /* ===================== MODELUITLEG ===================== */
@@ -1336,6 +1337,7 @@ function renderAssume() {
   $('assume').innerHTML = [
     `Afstemming: de rendementen van de compressor zijn vermenigvuldigd met ${nf(K_FIT, 2)}, zodat de COP gemiddeld klopt over vijf perioden van 18 tot en met 23 november waarin de LG-stroomteller met de Pulse is gecontroleerd. Per periode wijkt de COP hooguit ≈ 12 % af. De oude instellingen op 11 november zitten niet in de afstemming en komen toch goed uit: gemeten 2,72, berekend 2,74.`,
     'Verbruik per dag: de vloer slaat warmte op en geeft die later af. Op een losse dag kan het berekende verbruik daardoor een derde tot de helft afwijken; over de hele week van 17 tot en met 23 november was het verschil ≈ 3 %. De warmte meet de LG zelf; die is niet onafhankelijk gecontroleerd.',
+    'Controle met de slimme meter: van 12 november tot en met 21 december (40 dagen) gebruikte het huis zonder auto 952 kWh. Zonder ≈ 9 kWh per dag voor het huishouden blijft ≈ 586 kWh over voor de warmtepomp; het model rekent 587 kWh, met de watertabel voor 21 °C. Per week is het verschil hooguit ≈ 11 %. Omdat het huishoudverbruik een schatting is, is het totaal op ≈ 12 % na zeker. De oude instellingen rekent het model bij zacht weer te duur: voor 1 tot en met 11 november 130 kWh, de LG telde er ≈ 99.',
     'Elektrisch element: staat op “werkt niet” (vastgesteld op 27 november). Het springt dan niet bij en de legionellabeurt stopt bij de compressorgrens van 58 °C. Zet het in “Alle instellingen” aan zodra het gerepareerd is.',
     'Compressor: rendement volgens Carnot met een deellastcorrectie; 9 kW bij A7/W35, minimaal ≈ 2,5 kW. Na een start is het rendement de eerste minuten lager.',
     'Ontdooien: ijsvorming groeit met de luchtvochtigheid en is het sterkst rond +1 °C; boven ≈ 5 °C speelt het bijna geen rol. Een ontdooibeurt duurt 4 minuten, haalt ≈ 6 kW warmte uit het water en kost ≈ 2 kW stroom.',
@@ -1344,7 +1346,7 @@ function renderAssume() {
     'Warm water: 180 L boiler, ≈ 60 L per dag bij 40 °C (past bij het gemeten verbruik), wekelijkse legionellabeurt als gemiddelde per dag.',
     'Bekende afwijking: bij een vaste watertemperatuur schakelt de echte LG harder (≈ 8 kW, 28 min aan, ≈ 100 min uit). Het model rekent met lager vermogen en minder starts; de COP komt wel overeen. Het aantal starts is dus een indicatie.',
     'Weersverwachting: live van Open-Meteo voor Eelde (10 dagen), opgehaald bij het openen van de pagina. Lukt dat niet, dan valt de pagina terug op de verwachting die erin is opgeslagen (met.no, 27 november).',
-    'Kosten: voorbeeldprofiel voor een dynamisch tarief rond de ingestelde gemiddelde prijs, met eigen zonnestroom eerst voor het huishouden.'
+    'Kosten: het gemiddelde prijsverloop per uur van november en december 2026, rond de ingestelde gemiddelde prijs (€ 0,42: wat het huis in die maanden betaalde, zonder de auto). Eigen zonnestroom gaat eerst naar het huishouden.'
   ].map(x => `<li>${x}</li>`).join('');
 }
 

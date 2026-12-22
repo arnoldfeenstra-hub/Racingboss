@@ -24,9 +24,14 @@ Wat nu geldt:
 | Dure dagen (dynamisch tarief) | 's nachts voorladen (water +2 °C, DT4 22), overdag water 23 °C en de boiler niet bijwarmen | Uitgewerkt voor 3 en 4 december (§7b) |
 
 Gemeten COP met deze stand (november): ≈ 2,8–2,9 bij 2–3 °C en ≈ 3,7–4 bij 5–8 °C. Op een zeer vochtige dag rond 0 °C
-(24-11) was het 2,26; die dag is niet met de Pulse gecontroleerd. De simulator is op 22-12 opnieuw afgestemd, op de
+(24-11) was het 2,26; de Pulse geeft geen aanwijzing voor spookverbruik op die dag. De simulator is op 22-12 opnieuw afgestemd, op de
 dagen die wel met de Pulse zijn gecontroleerd. Bij 21 °C in de woonkamer rekent hij ≈ 2.960 kWh per jaar op de
 LG-teller, tegen ≈ 3.230 kWh met de oude instellingen en ≈ 2.880 kWh met de installateur.
+
+**Controle met de slimme meter (12 november t/m 21 december):** het huis zonder auto gebruikte 952 kWh. Met ≈ 9 kWh per dag
+voor het huishouden blijft ≈ 586 kWh over voor de warmtepomp; de simulator rekent 587 kWh (op ≈ 12 % na zeker, want het
+huishouden is geschat). Zonder de auto betaalde het huis in die maanden ≈ **€ 0,42 per kWh**: de warmtepomp kostte dus
+≈ € 6 per dag. Het actuele bedrag hangt van het weer en de prijs af. Zie §8 en het reviewrapport.
 
 **Voor de installateur:** element en thermische beveiliging, vermogen voor de energiebewaking, *Gebruik de
 tankverwarmer*, *Verwarmer aan-temperatuur*, en de ontsmetting terug naar 60 °C.
@@ -382,7 +387,7 @@ Buitentemperatuur gemeten (Open-Meteo-archief voor Eelderwolde), tellers van de 
 **Controle 23-11:** van het net 27,11 kWh, zonnestroom 8,3 kWh, teruggeleverd 3,60 kWh: het huis gebruikte
 31,8 kWh. Daarvan 22,9 kWh warmtepomp, 8,9 kWh de rest van het huis (≈ 0,37 kW gemiddeld, net als op 18 en 19 november).
 **De LG-teller klopt op 23-11.** De Pulse rekende € 11,46 voor 27,11 kWh: gemiddeld **€ 0,42 per kWh**. Op 21-11
-was dat € 0,36. In deze koude, windstille dagen is stroom dus duurder dan de € 0,27 waarmee de simulator rekent.
+was dat € 0,36. In deze koude, windstille dagen is stroom dus duurder dan de € 0,27 waarmee de simulator toen rekende (sinds 22-12: € 0,42).
 
 **21-11: de teller telt 3 kW die er niet is.**
 * Om 20:25 gaf de LG 25,5 kWh voor die dag. Het hele huis gebruikte tot dan 13,8 kWh: 8,41 van het net, plus 13,5
@@ -489,7 +494,7 @@ normaal en geen storing. Rond 0 °C verwacht het model een COP van ≈ 2,7.
 | ma 30 nov – do 3 dec | 3,6 tot 6,0 °C | **23 °C** | ≈ 13–17 kWh | ≈ 3,0–3,3 |
 
 De woonkamer-DT4 blijft op 21,5 °C. De watertemperatuur volgt het gemiddelde van die dag en de dag erna.
-Met € 0,42 per kWh kost een dag rond 0 °C ≈ € 10. In de simulator staat ≈ € 6,70, omdat die met € 0,27 rekent.
+Met € 0,42 per kWh kost een dag rond 0 °C ≈ € 10. In de simulator stond toen ≈ € 6,70, omdat die met € 0,27 rekende (sinds 22-12: € 0,42).
 
 ### 24 en 25 november: rond 0 °C en heel vochtig
 
@@ -504,8 +509,8 @@ Met € 0,42 per kWh kost een dag rond 0 °C ≈ € 10. In de simulator staat �
   elke ontdooibeurt haalt warmte uit het water. Dit is het slechtste weer voor een lucht-waterwarmtepomp.
 * De simulator verwachtte voor 24-11 een COP van ≈ 2,7. Gemeten is 2,26. Dat verschil is groter dan op de andere
   dagen (23-11: 2,87 gemeten, 2,88 verwacht).
-* **Nog te controleren:** Pulse per uur van 24-11 en de lading van de auto die dag (≈ 20 kWh). Is "huis min auto
-  min LG" minder dan ≈ 5 kWh? Dan telde de LG weer te veel, en is de echte COP hoger.
+* **Gecontroleerd (22-12):** het huis gebruikte 57,3 kWh, de auto 20,4 en de LG 21,8. Er blijft ≈ 15 kWh over voor de rest
+  van het huis, meer dan de gebruikelijke 9. De LG telde die dag dus niet te veel, en de lage COP is geen spookverbruik.
 * Op 25-11 wordt er 's ochtends gemiddeld 3,2 kW warmte geleverd, terwijl het huis bij −1 °C ≈ 2,5 kW vraagt. De vloer
   laadt dus op na het verhogen naar 25 °C.
 
@@ -990,6 +995,11 @@ omhoog: de dagwaarden liepen tot ≈ 19:50, over een hele dag is het ≈ 51 kWh 
 Van 1 januari tot en met 11 november rekent het model nu 2.287 kWh stroom en 5.755 kWh warmte, tegen
 2.404 en 5.382 kWh gemeten. Het gemeten
 warmwaterverbruik (524,7 kWh) past bij ≈ 60 L warm water van 40 °C per dag.
+
+**Stand 22-12, controle met de slimme meter:** het model klopt voor de nieuwe instellingen. De oude instellingen rekent het
+bij zacht weer te duur: voor 1 tot en met 11 november 130 kWh, terwijl de LG ≈ 99 kWh telde. De berekende besparing van
+≈ 270 kWh per jaar (bij 21 °C) kan dus te gunstig zijn. In de meter is die besparing nog niet te zien: rond 4,5 °C gebruikte
+het huis zonder auto ≈ 22 kWh per dag met de oude instellingen (20 °C) en ≈ 23,5 kWh met de nieuwe (21 °C).
 
 De bovengrens van 850–1.050 kWh geldt alleen als de oorzaken uit §3.3 vooral in de regeling zitten. Blijkt een
 deel uit stand-byverbruik of meetonnauwkeurigheid te komen, dan is de winst kleiner. De meting na

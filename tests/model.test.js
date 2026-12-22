@@ -51,6 +51,23 @@ test('oude instellingen, 1 januari t/m 11 november bij 20 °C: hooguit 10 % naas
   binnen(el / 2404, 0.9, 1.1, 'stroom');
 });
 
+test('slimme meter, 12 november t/m 21 december: stroom klopt over 40 dagen en per week', () => {
+  const { HUISHOUDEN, WEER, HUIS_ZONDER_AUTO } = require('./meter-2026');
+  const dag = WEER.slice(0, -1).map(([d, T, RH, zon], i) => {
+    const r = sim('nu', T, { RH, sun: 240 * zon, fixFollow: false, fixT: FIX_RULE((T + WEER[i + 1][1]) / 2, 21), setA: i ? 21.5 : 20.5 });
+    return r.elLG - r.disEl + (new Date(d + 'T12:00Z').getUTCDay() === 5 ? 7 * r.disEl : 0);
+  });
+  let i = 0, som = 0, meter = 0;
+  for (const [van, n, huis] of HUIS_ZONDER_AUTO) {
+    const m = dag.slice(i, i + n).reduce((a, b) => a + b, 0), g = huis - n * HUISHOUDEN;
+    i += n; som += m; meter += g;
+    console.log(`vanaf ${van}: warmtepomp volgens de meter ${g.toFixed(0)} kWh, model ${m.toFixed(0)} kWh`);
+    binnen(m / g, 0.8, 1.2, `week vanaf ${van}`);
+  }
+  console.log(`40 dagen: meter ${meter.toFixed(0)} kWh, model ${som.toFixed(0)} kWh`);
+  binnen(som / meter, 0.9, 1.1, '40 dagen');
+});
+
 test('energiebalans sluit: warmte = verlies − winst − boilerverlies naar de kamer', () => {
   for (const T of [-5, 0, 3, 10]) {
     const r = sim('nu', T, {}, { fast: false });
